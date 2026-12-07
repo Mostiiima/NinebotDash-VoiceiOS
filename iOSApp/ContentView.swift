@@ -1819,6 +1819,8 @@ private struct SettingsSheet: View {
         }
     }
 
+
+
     var body: some View {
         NavigationStack(path: $navigationPath) {
             Form {
@@ -2009,10 +2011,14 @@ private struct SettingsSheet: View {
                     }
                     let nitroRGB = controller.nitroColorPreset.swatchRGB
                     let nitroTint = Color(red: nitroRGB.r / 255.0, green: nitroRGB.g / 255.0, blue: nitroRGB.b / 255.0)
+                    let nitroImmediate = controller.nitroStrobeDelaySec <= 0.01
+                    let nitroDelayBrief = nitroImmediate
+                        ? "检测到触发立即进入纯氮气"
+                        : String(format: "双侧先爆闪 %.1f 秒再穿梭进入纯氮气", controller.nitroStrobeDelaySec)
                     Toggle(isOn: $controller.nitroEnabled) {
                         SettingsLabel(
                             title: "氮气加速特效",
-                            subtitle: "触发原厂氮气或满把爆发加速时，双侧先爆闪 2 秒再穿梭进入纯氮气",
+                            subtitle: "触发原厂氮气或爆发加速时，\(nitroDelayBrief)",
                             icon: "bolt.horizontal.fill",
                             tint: nitroTint
                         )
@@ -2084,13 +2090,45 @@ private struct SettingsSheet: View {
                         }
                         .padding(.vertical, 4)
 
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("爆闪延迟")
+                                Spacer()
+                                Text(nitroImmediate
+                                    ? "0.0 秒 · 立即进入"
+                                    : String(format: "%.1f 秒", controller.nitroStrobeDelaySec))
+                                    .font(.caption.monospacedDigit().weight(.semibold))
+                                    .foregroundStyle(nitroTint)
+                            }
+                            Slider(
+                                value: $controller.nitroStrobeDelaySec,
+                                in: NitroBoostConfig.minStrobeDelaySec...NitroBoostConfig.maxStrobeDelaySec,
+                                step: 0.1
+                            ) { editing in
+                                if !editing {
+                                    controller.logNitroStrobeDelayChange()
+                                }
+                            }
+                            .tint(nitroTint)
+                            Text(nitroImmediate
+                                ? "0 秒：检测到触发立即切入纯氮气穿梭画面，跳过双侧爆闪"
+                                : String(format: "触发后先双侧爆闪 %.1f 秒再穿梭进入纯氮气（拉至 0 秒立即进入）", controller.nitroStrobeDelaySec))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.vertical, 4)
+
                         if controller.nitroMode != .factoryOnly {
                             Toggle(isOn: $controller.nitroAlgorithmCooldownEnabled) {
                                 SettingsLabel(
                                     title: "算法氮气蓄力冷却",
                                     subtitle: controller.nitroAlgorithmCooldownEnabled
-                                        ? "先爆闪 2 秒再进约 10 秒纯氮气，静置 3 秒后回充"
-                                        : "已关闭冷却：持续猛加速爆闪 2 秒后进入纯氮气",
+                                        ? (nitroImmediate
+                                            ? "触发立即进纯氮气，静置 3 秒后回充"
+                                            : String(format: "先爆闪 %.1f 秒再进纯氮气，静置 3 秒后回充", controller.nitroStrobeDelaySec))
+                                        : (nitroImmediate
+                                            ? "已关闭冷却：加速触发后立即进入纯氮气"
+                                            : String(format: "已关闭冷却：持续加速爆闪 %.1f 秒后进入纯氮气", controller.nitroStrobeDelaySec)),
                                     icon: "flame.fill",
                                     tint: nitroTint
                                 )
@@ -2104,6 +2142,9 @@ private struct SettingsSheet: View {
                                 }
                                 .pickerStyle(.segmented)
                                 .labelsHidden()
+                                Text(controller.nitroSensitivity.displayName)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
                             }
                             .padding(.vertical, 4)
                         }

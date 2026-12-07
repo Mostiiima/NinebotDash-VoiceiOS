@@ -382,7 +382,8 @@ public func stepNitroOverlayFX(
     s: TelemetrySnapshot,
     themeKey: String
 ) {
-    let strobePreHoldSec = 2.00
+    let strobePreHoldSec = dClamp(s.nitro.strobeDelaySec, 0.0, 3.0)
+    let immediateEntry = strobePreHoldSec <= 0.01
     let warpDissolveSec = 0.72
 
     let now = snapshotClockSec(s)
@@ -419,42 +420,54 @@ public func stepNitroOverlayFX(
     }
 
     if isNowActive {
-        if !fx.wasActive || themeChanged {
-            if !themeChanged && fx.takeoverMix > 0.08 {
-                // Brief re-activation while still dissolving out of Pure Nitro: resume smoothly without re-running 2s strobe
-                fx.entryElapsed = strobePreHoldSec + fx.takeoverMix * warpDissolveSec
-                fx.strobeMix = 0.0
-                fx.edgeSteadyMix = 1.0
-                fx.ignitionFlash = 0.35
+        if immediateEntry {
+            // 0.0s strobe delay: skip pre-strobe hold and cut directly into Pure Nitro shuttle HUD
+            if !fx.wasActive || themeChanged {
+                fx.ignitionFlash = 0.85
+            }
+            fx.entryElapsed = warpDissolveSec + 0.5
+            fx.strobeMix = 0.0
+            fx.edgeSteadyMix = 1.0
+            fx.shuttleMix = 1.0
+            fx.takeoverMix = 1.0
+        } else {
+            if !fx.wasActive || themeChanged {
+                if !themeChanged && fx.takeoverMix > 0.08 {
+                    // Brief re-activation while still dissolving out of Pure Nitro: resume smoothly without re-running pre-strobe
+                    fx.entryElapsed = strobePreHoldSec + fx.takeoverMix * warpDissolveSec
+                    fx.strobeMix = 0.0
+                    fx.edgeSteadyMix = 1.0
+                    fx.ignitionFlash = 0.35
+                } else {
+                    // Fresh Nitro entry: start at Stage 1 pre-strobe with immediate bright ON beat
+                    fx.entryElapsed = 0.0
+                    fx.strobePhase = 0.06
+                    fx.strobeMix = 1.0
+                    fx.edgeSteadyMix = 0.0
+                    fx.shuttleMix = 0.0
+                    fx.takeoverMix = 0.0
+                    fx.ignitionFlash = 1.0
+                }
             } else {
-                // Fresh Nitro entry: start at Stage 1 ("左右先爆闪 2 秒") with immediate bright ON beat
-                fx.entryElapsed = 0.0
-                fx.strobePhase = 0.06
+                fx.entryElapsed += dt
+            }
+
+            if fx.entryElapsed < strobePreHoldSec {
+                // Stage 1 (0.00s .. strobePreHoldSec): Pure Left/Right Strobe over live original theme
                 fx.strobeMix = 1.0
                 fx.edgeSteadyMix = 0.0
                 fx.shuttleMix = 0.0
                 fx.takeoverMix = 0.0
-                fx.ignitionFlash = 1.0
+            } else {
+                // Stage 2 (strobePreHoldSec .. +0.72s) -> Stage 3: Strobe locks smoothly into steady side rails + Pure Nitro!
+                let warpElapsed = fx.entryElapsed - strobePreHoldSec
+                let lockT = smoothstep(dClamp(warpElapsed / 0.28, 0.0, 1.0))
+                fx.strobeMix = dClamp(1.0 - lockT, 0.0, 1.0)
+                fx.edgeSteadyMix = lockT
+                fx.shuttleMix = smoothstep(dClamp(warpElapsed / 0.20, 0.0, 1.0))
+                let rawT = dClamp(warpElapsed / warpDissolveSec, 0.0, 1.0)
+                fx.takeoverMix = smoothstep(rawT)
             }
-        } else {
-            fx.entryElapsed += dt
-        }
-
-        if fx.entryElapsed < strobePreHoldSec {
-            // Stage 1 (0.00s .. 2.00s): Pure Left/Right Strobe over live original theme
-            fx.strobeMix = 1.0
-            fx.edgeSteadyMix = 0.0
-            fx.shuttleMix = 0.0
-            fx.takeoverMix = 0.0
-        } else {
-            // Stage 2 (2.00s .. 2.72s) -> Stage 3 (>= 2.72s): Strobe locks smoothly into steady side rails + Pure Nitro!
-            let warpElapsed = fx.entryElapsed - strobePreHoldSec
-            let lockT = smoothstep(dClamp(warpElapsed / 0.28, 0.0, 1.0))
-            fx.strobeMix = dClamp(1.0 - lockT, 0.0, 1.0)
-            fx.edgeSteadyMix = lockT
-            fx.shuttleMix = smoothstep(dClamp(warpElapsed / 0.20, 0.0, 1.0))
-            let rawT = dClamp(warpElapsed / warpDissolveSec, 0.0, 1.0)
-            fx.takeoverMix = smoothstep(rawT)
         }
     } else {
         fx.entryElapsed = 0.0
@@ -492,8 +505,8 @@ public func stepNitroOverlayFX(
     fx.smoothedIntensity += (rawIntensity - fx.smoothedIntensity) * aInt
 
     if fx.strobeMix > 0.004 {
-        // 3.6 Hz -> 4.8 Hz charge-up cadence across the 2.0s pre-strobe (~8 crisp flashes, zero 15/30 FPS aliasing)
-        let preProgress = dClamp(fx.entryElapsed / strobePreHoldSec, 0.0, 1.0)
+        // 3.6 Hz -> 4.8 Hz charge-up cadence across the pre-strobe hold (zero 15/30 FPS aliasing, safe against 0s divide)
+        let preProgress = strobePreHoldSec > 0.05 ? dClamp(fx.entryElapsed / strobePreHoldSec, 0.0, 1.0) : 1.0
         let strobeHz = 3.6 + 1.2 * preProgress
         fx.strobePhase = dRem(fx.strobePhase + strobeHz * dt, 1.0)
     }

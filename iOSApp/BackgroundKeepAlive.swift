@@ -18,7 +18,6 @@ final class BackgroundKeepAlive {
     var onLog: ((String) -> Void)?
 
     deinit {
-        // `stop()` is main-queue agnostic and only touches the coordinator, so it is deinit-safe.
         stop()
     }
 

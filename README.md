@@ -1,6 +1,6 @@
-# NinebotDash · iOS 语音导航（iOS Voice Guidance）
+# NinebotDash · iOS 语音导航（v1.6.7）
 
-本仓库是 **NinebotDash 的 iOS 语音导航构建分支**，从主项目抽取生成，用于在 GitHub 上直接编译 iOS App。
+本仓库是 **NinebotDash v1.6.7（build 30）的 iOS 语音导航构建分支**，用于在 GitHub 上直接编译 iOS App。
 
 ## 这是什么
 
@@ -25,6 +25,12 @@ xcodebuild -project NinebotDash.xcodeproj -scheme NinebotDash \
   CODE_SIGNING_ALLOWED=NO build
 ```
 
+抓取 CI 构建产物（无需登录）：
+
+```bash
+python3 Tools/download_ipa.py
+```
+
 单元测试：
 
 ```bash
@@ -41,19 +47,17 @@ python3 Tools/ios_preflight.py      # iOS 专用自检
 
 ## 本仓库与主项目的差异
 
-本仓库**刻意不含** `AndroidApp/`、`docs/`、`assets/`、主项目 `README.md` 等目录——它们不参与 iOS 编译。
-因此：
+本仓库**刻意不含** `AndroidApp/`、`assets/`、主项目 `README.md` 等目录——它们不参与 iOS 编译。因此：
 
 - 上游 CI 里的 `sync_themes.py --check` / `sync_whats_new.py --check` 在这里**会失败**（它们要比对生成的 Kotlin），
   已用 `Tools/ios_preflight.py` 替代；
 - 本仓库的 CI 只构建 iOS（`.github/workflows/ios-build.yml`），不含 Android 打包。
 
-完整说明见 `BUILD_IOS.md`。
-
 ## 语音导航实现文档
 
 - `docs-iOS/语音导航功能实施指导方案.md` —— 实现规格（架构、硬约束、反模式、验收标准）
 - `docs-iOS/语音导航功能实施任务清单.md` —— T0–T14 任务卡
+- `docs-iOS/iOS语音导航功能实施记录.md` —— 实施记录、缺陷修正、真机验收清单
 
 ## 许可证
 

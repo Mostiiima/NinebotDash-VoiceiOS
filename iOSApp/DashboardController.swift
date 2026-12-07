@@ -448,10 +448,14 @@ private final class RenderPipeline {
                 levelPercent: 82.0,
                 intensity: 1.0,
                 isFactorySource: false,
-                colorId: curNitroCfg.colorPreset.rawValue
+                colorId: curNitroCfg.colorPreset.rawValue,
+                strobeDelaySec: curNitroCfg.strobeDelaySec
             )
         } else if curDemo && curDemoNitroState == "off" {
-            snap.nitro = NitroReading(colorId: curNitroCfg.colorPreset.rawValue)
+            snap.nitro = NitroReading(
+                colorId: curNitroCfg.colorPreset.rawValue,
+                strobeDelaySec: curNitroCfg.strobeDelaySec
+            )
         } else {
             snap.nitro = nitroReading
         }
@@ -624,17 +628,21 @@ private final class RenderPipeline {
             let hz = activeDirectSpeedHz
             let ageMs = (bleSpeedAgeSec ?? 0) * 1000.0
             let pwrStr = TelemetrySnapshot.formatPower(snap.vehiclePowerWatts, compact: true)
+            let gearSuffix: String = {
+                guard snap.vehicleGear.hasData, let raw = snap.vehicleGear.rawValue else { return "" }
+                return " | 档位=\(snap.vehicleGear.label)(\(raw))"
+            }()
             if isExtCtrlDiag {
                 let comp = compensatedSpeedForDiag ?? rawBLE
                 let msg = String(
-                    format: "外控 实时遥测：原始=%.1f -> 补偿=%.1f | 仪表=%.1f km/h | GPS=%.1f aFwd=%+.2fm/s² | 刷新=%.1fHz (%.0fms前) | 功率=%@",
-                    rawBLE, comp, snap.speedKmh, diagRawGpsKmh, diagForwardAccelMps2, hz, ageMs, pwrStr
+                    format: "外控 实时遥测：原始=%.1f -> 补偿=%.1f | 仪表=%.1f km/h | GPS=%.1f aFwd=%+.2fm/s² | 刷新=%.1fHz (%.0fms前) | 功率=%@%@",
+                    rawBLE, comp, snap.speedKmh, diagRawGpsKmh, diagForwardAccelMps2, hz, ageMs, pwrStr, gearSuffix
                 )
                 onDiagnosticLog?(msg, "CTRL")
             } else {
                 let msg = String(
-                    format: "BLE 实时遥测：原始=%.1f | 仪表=%.1f km/h | 车速刷新=%.1fHz (%.0fms前) | 功率=%@",
-                    rawBLE, snap.speedKmh, hz, ageMs, pwrStr
+                    format: "BLE 实时遥测：原始=%.1f | 仪表=%.1f km/h | 车速刷新=%.1fHz (%.0fms前) | 功率=%@%@",
+                    rawBLE, snap.speedKmh, hz, ageMs, pwrStr, gearSuffix
                 )
                 onDiagnosticLog?(msg, "BLE")
             }
@@ -938,6 +946,9 @@ private final class RenderPipeline {
             rearTireBar: snap.tirePressure.rearPressureBar,
             frontTireTempC: snap.tirePressure.frontTemperatureC,
             rearTireTempC: snap.tirePressure.rearTemperatureC,
+            vehicleGearLabel: snap.vehicleGear.hasData ? snap.vehicleGear.label : nil,
+            vehicleGearRaw: snap.vehicleGear.rawValue,
+            vehicleGearSource: snap.vehicleGear.source.rawValue,
             bleConnected: snap.bleConnected,
             telemetrySource: snap.telemetrySource.rawValue,
             ninebotRunning: stats.isRunning,
@@ -1015,8 +1026,35 @@ final class DashboardController: ObservableObject {
         didSet {
             UserDefaults.standard.set(selectedTheme.rawValue, forKey: "nd_theme")
             pipeline.update(theme: selectedTheme)
+            syncGearPollingModeToBLEClient()
             syncTFTNaviThemeToBLEClient(forceSend: false)
         }
+    }
+
+    private var bleGearDiagnosticProbeActive: Bool = false
+    private var lastAppliedGearPollingMode: NinebotGearPollingMode?
+
+    /// Temporarily enables standard gear polling while the user expands "高级车型参数" in BLE settings.
+    func setBLEGearDiagnosticProbeActive(_ active: Bool) {
+        guard bleGearDiagnosticProbeActive != active else { return }
+        bleGearDiagnosticProbeActive = active
+        syncGearPollingModeToBLEClient()
+    }
+
+    /// Resolves and applies demand-driven `DIS 0x01:0x09` polling mode (`.off` for non-gear themes
+    /// or whenever an external controller already supplies live gear).
+    private func syncGearPollingModeToBLEClient() {
+        let ctrlSuppliesGear = externalControllerConfig.enabled
+            && controllerState.isConnected
+            && (controllerTelemetry.gear.map { VehicleGearReading.fromExternalControllerRaw($0).hasData } ?? false)
+        let mode = NinebotBLETelemetryClient.resolveGearPollingMode(
+            themeCapabilities: selectedTheme.capabilities,
+            diagnosticProbeActive: bleGearDiagnosticProbeActive,
+            externalControllerSuppliesGear: ctrlSuppliesGear
+        )
+        guard mode != lastAppliedGearPollingMode else { return }
+        lastAppliedGearPollingMode = mode
+        bleClient.setGearPollingMode(mode)
     }
 
     /// User-starred themes (pinned to the front of the home strip, filterable in the gallery).
@@ -1157,7 +1195,7 @@ final class DashboardController: ObservableObject {
             guard oldValue != nitroAlgorithmCooldownEnabled else { return }
             UserDefaults.standard.set(nitroAlgorithmCooldownEnabled, forKey: "nd_nitro_cooldown")
             syncNitroConfigToPipeline()
-            appendLog("算法氮气蓄力冷却已\(nitroAlgorithmCooldownEnabled ? "开启（爆闪2s+10s纯氮气/静置3s回充）" : "关闭（无限爆发模式）")", category: "NOS")
+            appendLog("算法氮气蓄力冷却已\(nitroAlgorithmCooldownEnabled ? "开启（蓄力满格爆发/静置3s回充）" : "关闭（无限爆发模式）")", category: "NOS")
         }
     }
 
@@ -1170,6 +1208,29 @@ final class DashboardController: ObservableObject {
         }
     }
 
+    @Published var nitroStrobeDelaySec: Double = NitroBoostConfig.defaultStrobeDelaySec {
+        didSet {
+            let snapped = min(
+                max((nitroStrobeDelaySec * 10.0).rounded() / 10.0, NitroBoostConfig.minStrobeDelaySec),
+                NitroBoostConfig.maxStrobeDelaySec
+            )
+            if abs(snapped - nitroStrobeDelaySec) > 1e-6 {
+                nitroStrobeDelaySec = snapped
+                return
+            }
+            guard abs(oldValue - nitroStrobeDelaySec) > 1e-6 else { return }
+            UserDefaults.standard.set(nitroStrobeDelaySec, forKey: "nd_nitro_strobe_delay_sec")
+            syncNitroConfigToPipeline()
+        }
+    }
+
+    func logNitroStrobeDelayChange() {
+        let label = nitroStrobeDelaySec <= 0.01
+            ? "立即进入（0.0秒）"
+            : String(format: "%.1f 秒", nitroStrobeDelaySec)
+        appendLog("氮气爆闪延迟调整为：\(label)", category: "NOS")
+    }
+
     private var demoNitroPreviewState: String = "auto"
 
     private func currentNitroConfig() -> NitroBoostConfig {
@@ -1178,7 +1239,8 @@ final class DashboardController: ObservableObject {
             mode: nitroMode,
             sensitivity: nitroSensitivity,
             algorithmCooldownEnabled: nitroAlgorithmCooldownEnabled,
-            colorPreset: nitroColorPreset
+            colorPreset: nitroColorPreset,
+            strobeDelaySec: nitroStrobeDelaySec
         )
     }
 
@@ -1242,7 +1304,7 @@ final class DashboardController: ObservableObject {
         voiceNav.playSample()
     }
 
-    /// 播报频次：简洁 / 标准 / 详细。存储值见 `VoiceAnnounceDensity.rawValue`。
+    /// 播报频次：简洁 / 标准 / 详细。
     @Published var voiceDensity: VoiceAnnounceDensity = .standard {
         didSet {
             UserDefaults.standard.set(voiceDensity.rawValue, forKey: "nd_voice_density")
@@ -1421,8 +1483,23 @@ final class DashboardController: ObservableObject {
             UserDefaults.standard.set(navTravelMode.rawValue, forKey: "nd_nav_travel_mode")
             navEngine.setTravelMode(navTravelMode)
             guard oldValue != navTravelMode else { return }
-            if let destPoi = activeDestinationPOI, isNavigationActive {
+            if let candPoi = navCandidateDestination {
+                previewNavigationRoutes(to: candPoi)
+            } else if let destPoi = activeDestinationPOI, isNavigationActive {
                 startNavigation(to: destPoi, autoSwitchTheme: false)
+            }
+        }
+    }
+    @Published var navMotorcycleAvoidHighway: Bool = true {
+        didSet {
+            UserDefaults.standard.set(navMotorcycleAvoidHighway, forKey: "nd_nav_moto_avoid_highway")
+            guard oldValue != navMotorcycleAvoidHighway else { return }
+            if navTravelMode == .motorcycle {
+                if let candPoi = navCandidateDestination {
+                    previewNavigationRoutes(to: candPoi)
+                } else if let destPoi = activeDestinationPOI, isNavigationActive {
+                    startNavigation(to: destPoi, autoSwitchTheme: false)
+                }
             }
         }
     }
@@ -1447,6 +1524,10 @@ final class DashboardController: ObservableObject {
     @Published var navHUDState: NavigationHUDState = NavigationHUDState()
     @Published var navSearchResults: [NavigationPOI] = []
     @Published var navRecentDestinations: [NavigationPOI] = []
+    @Published var navCandidateDestination: NavigationPOI?
+    @Published var navCandidateRoutes: [NavigationRoute] = []
+    @Published var navSelectedCandidateIndex: Int = 0
+    @Published var isLoadingCandidateRoutes: Bool = false
     @Published var isSearchingNavPOI: Bool = false
     @Published var isValidatingAmapKey: Bool = false
     @Published var isPlanningNavRoute: Bool = false
@@ -1458,9 +1539,11 @@ final class DashboardController: ObservableObject {
     private var activeDestinationPOI: NavigationPOI?
     private var navSessionID: UInt64 = 0
     private var navRouteRequestID: UInt64 = 0
+    private var navCandidateRequestID: UInt64 = 0
     private var navSearchRequestID: UInt64 = 0
     private var amapKeyMutationID: UInt64 = 0
     private var activeRouteTask: Task<Void, Never>?
+    private var activeCandidateTask: Task<Void, Never>?
     private var activeSearchTask: Task<Void, Never>?
     private var activeKeyValidationTask: Task<Void, Never>?
     private let amapClient = AmapWebServiceClient()
@@ -1636,6 +1719,13 @@ final class DashboardController: ObservableObject {
         if let savedNitroColor = d.string(forKey: "nd_nitro_color") {
             nitroColorPreset = NitroColorPreset.fromRaw(savedNitroColor)
         }
+        if d.object(forKey: "nd_nitro_strobe_delay_sec") != nil {
+            let rawDelay = d.double(forKey: "nd_nitro_strobe_delay_sec")
+            nitroStrobeDelaySec = min(
+                max((rawDelay * 10.0).rounded() / 10.0, NitroBoostConfig.minStrobeDelaySec),
+                NitroBoostConfig.maxStrobeDelaySec
+            )
+        }
         if d.object(forKey: "nd_gps_lag_comp") != nil {
             gpsLagCompensationSec = min(max(d.double(forKey: "nd_gps_lag_comp"), 0.4), 2.4)
         }
@@ -1708,6 +1798,7 @@ final class DashboardController: ObservableObject {
         bleClient.configureTFTProjection(enabled: hasEverConnectedBLE && bleProjectionTriggerEnabled, mode: bleProjectionMode)
         syncTFTNaviThemeToBLEClient(forceSend: false)
         bleClient.setNitroPollingEnabled(nitroEnabled && nitroMode != .algorithmOnly)
+        syncGearPollingModeToBLEClient()
         applyXiaohaScannerConfig()
         startDashboardWiFiMonitor()
         logEnvironmentSnapshot(reason: "应用启动")
@@ -1900,21 +1991,6 @@ final class DashboardController: ObservableObject {
         streamer.retryExclusivePortRebind()
     }
 
-    /// Keeps background GPS alive whenever either projection *or* live navigation needs it.
-    ///
-    /// Navigation used to rely on the projection-only background-location window, which meant a
-    /// locked-screen ride without casting stopped producing HUD updates (and therefore no voice
-    /// guidance). Demand is now the union of both owners and is applied idempotently.
-    private func syncBackgroundLocationDemand() {
-        let wanted = isStreamingToNinebot || isNavigationActive
-        guard wanted != backgroundLocationDemandApplied else { return }
-        backgroundLocationDemandApplied = wanted
-        sensorProvider.setBackgroundLocationEnabled(wanted)
-        if wanted && !isStreamingToNinebot {
-            appendLog("导航中已开启后台定位（锁屏仍可继续播报）", category: "GPS")
-        }
-    }
-
     func setPreviewServerEnabled(_ enabled: Bool) {
         UserDefaults.standard.set(enabled, forKey: "nd_http_preview_enabled")
         httpPreviewEnabled = enabled
@@ -1930,6 +2006,21 @@ final class DashboardController: ObservableObject {
 
     func togglePreviewServer() {
         setPreviewServerEnabled(!isPreviewServerRunning)
+    }
+
+    /// Keeps background GPS alive whenever either projection *or* live navigation needs it.
+    ///
+    /// Navigation used to rely on the projection-only background-location window, which meant a
+    /// locked-screen ride without casting stopped producing HUD updates (and therefore no voice
+    /// guidance). Demand is now the union of both owners and is applied idempotently.
+    private func syncBackgroundLocationDemand() {
+        let wanted = isStreamingToNinebot || isNavigationActive
+        guard wanted != backgroundLocationDemandApplied else { return }
+        backgroundLocationDemandApplied = wanted
+        sensorProvider.setBackgroundLocationEnabled(wanted)
+        if wanted && !isStreamingToNinebot {
+            appendLog("导航中已开启后台定位（锁屏仍可继续播报）", category: "GPS")
+        }
     }
 
     func startPreviewServer() {
@@ -2419,6 +2510,7 @@ final class DashboardController: ObservableObject {
         persistExternalControllerConfig(normalized)
         pipeline.update(controllerConfig: normalized)
         externalControllerClient.updateConfig(normalized)
+        syncGearPollingModeToBLEClient()
         if prev.enabled && !normalized.enabled {
             appendLog("已关闭外接控制器连接并断开链路", category: "CTRL")
         }
@@ -3308,6 +3400,7 @@ final class DashboardController: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.controllerState = newState
+                self.syncGearPollingModeToBLEClient()
                 if newState.isConnected && self.disableDemoOnceControllerConnects {
                     self.disableDemoOnceControllerConnects = false
                     if self.isDemoMode {
@@ -3321,7 +3414,9 @@ final class DashboardController: ObservableObject {
         }
         externalControllerClient.onTelemetryUpdated = { [weak self] data in
             Task { @MainActor [weak self] in
-                self?.controllerTelemetry = data
+                guard let self else { return }
+                self.controllerTelemetry = data
+                self.syncGearPollingModeToBLEClient()
             }
         }
         externalControllerClient.onConnectedDeviceUpdated = { [weak self] devName, devID in
@@ -3604,13 +3699,21 @@ final class DashboardController: ObservableObject {
                 ? String(format: "%.1f 公里", safeRemDist / 1000.0)
                 : "\(max(10, Int((safeRemDist / 10.0).rounded()) * 10)) 米"
             let remMin = max(1, Int(ceil(safeRemDur / 60.0)))
+            let remTime: String
+            if remMin >= 60 {
+                let h = remMin / 60
+                let m = remMin % 60
+                remTime = m == 0 ? "约 \(h) 小时" : "约 \(h) 小时 \(m) 分钟"
+            } else {
+                remTime = "约 \(remMin) 分钟"
+            }
             let nextAction = navHUDState.maneuver.shortChineseAction
             let turnDist = safeTurnDist >= 1000.0
                 ? String(format: "%.1f 公里", safeTurnDist / 1000.0)
                 : "\(max(5, Int((safeTurnDist / 5.0).rounded()) * 5)) 米"
-            return "剩余 \(remDist) · 约 \(remMin) 分钟 · \(turnDist)后\(nextAction)"
+            return "剩余 \(remDist) · \(remTime) · \(turnDist)后\(nextAction)"
         default:
-            return amapKeyConfigured ? "已就绪 · 点击搜索目的地开始骑行导航" : "请先配置您自己的高德地图 Key"
+            return amapKeyConfigured ? "已就绪 · 点击搜索目的地开始导航" : "请先配置您自己的高德地图 Key"
         }
     }
 
@@ -3635,6 +3738,9 @@ final class DashboardController: ObservableObject {
            let mode = NavigationTravelMode(rawValue: savedMode) {
             navTravelMode = mode
             navEngine.setTravelMode(mode)
+        }
+        if d.object(forKey: "nd_nav_moto_avoid_highway") != nil {
+            navMotorcycleAvoidHighway = d.bool(forKey: "nd_nav_moto_avoid_highway")
         }
         if d.object(forKey: "nd_nav_dark_map") != nil {
             navDarkMapBackdropEnabled = d.bool(forKey: "nd_nav_dark_map")
@@ -3736,6 +3842,7 @@ final class DashboardController: ObservableObject {
         activeKeyValidationTask = nil
         isValidatingAmapKey = false
         cancelNavigationSearch(clearResults: true)
+        clearNavigationCandidates()
         stopNavigation()
 
         do {
@@ -3830,6 +3937,139 @@ final class DashboardController: ObservableObject {
         }
     }
 
+    func clearNavigationCandidates() {
+        navCandidateRequestID &+= 1
+        activeCandidateTask?.cancel()
+        activeCandidateTask = nil
+        isLoadingCandidateRoutes = false
+        navCandidateDestination = nil
+        navCandidateRoutes = []
+        navSelectedCandidateIndex = 0
+    }
+
+    func selectCandidateRoute(index: Int) {
+        guard !navCandidateRoutes.isEmpty else { return }
+        navSelectedCandidateIndex = max(0, min(navCandidateRoutes.count - 1, index))
+    }
+
+    /// Fetches up to 3 alternative Amap routes for user selection without disturbing any active navigation session.
+    func previewNavigationRoutes(to poi: NavigationPOI) {
+        let key = storedAmapKey
+        guard !key.isEmpty else {
+            navErrorMessage = "请先配置高德地图 Key"
+            return
+        }
+        guard let originGcj = currentRiderGcj02() else {
+            navErrorMessage = "暂未获取到当前位置，请确认已开启定位权限并等待定位成功"
+            appendLog("规划可选路线失败：尚无有效 GPS 坐标", category: "NAV")
+            return
+        }
+
+        cancelNavigationSearch(clearResults: false)
+        activeCandidateTask?.cancel()
+        navCandidateRequestID &+= 1
+        let reqID = navCandidateRequestID
+        let mode = navTravelMode
+        let avoidHighway = navMotorcycleAvoidHighway
+
+        navCandidateDestination = poi
+        navCandidateRoutes = []
+        navSelectedCandidateIndex = 0
+        isLoadingCandidateRoutes = true
+        navErrorMessage = nil
+        navInfoMessage = nil
+        navSearchResults = []
+
+        activeCandidateTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                let routes = try await amapClient.planRouteOptions(
+                    key: key,
+                    originGcj02: originGcj,
+                    destinationGcj02: poi.coordinate,
+                    destinationName: poi.name,
+                    mode: mode,
+                    avoidHighwayForMotorcycle: avoidHighway,
+                    maxAlternatives: 3
+                )
+                guard !Task.isCancelled,
+                      self.navCandidateRequestID == reqID,
+                      !self.storedAmapKey.isEmpty else { return }
+                navCandidateRoutes = routes
+                navSelectedCandidateIndex = 0
+                isLoadingCandidateRoutes = false
+                appendLog("高德\(mode.displayName)备选路线已获取：\(poi.name) | 共 \(routes.count) 条方案", category: "NAV")
+            } catch is CancellationError {
+                guard self.navCandidateRequestID == reqID else { return }
+                isLoadingCandidateRoutes = false
+            } catch {
+                guard self.navCandidateRequestID == reqID else { return }
+                isLoadingCandidateRoutes = false
+                navCandidateDestination = nil
+                navCandidateRoutes = []
+                navSelectedCandidateIndex = 0
+                navErrorMessage = uiMessageForNavError(error, fallback: "路线规划失败，请稍后重试")
+                appendLog("高德\(mode.displayName)多路线算路失败（code=\(diagnosticCategoryForNavError(error))）", category: "NAV")
+            }
+        }
+    }
+
+    @discardableResult
+    func confirmCandidateRouteSelection(autoSwitchTheme: Bool = true) -> Bool {
+        guard let poi = navCandidateDestination,
+              !navCandidateRoutes.isEmpty else { return false }
+        let idx = max(0, min(navCandidateRoutes.count - 1, navSelectedCandidateIndex))
+        let route = navCandidateRoutes[idx]
+
+        cancelNavigationSearch(clearResults: true)
+        activeRouteTask?.cancel()
+        activeRouteTask = nil
+        navSessionID &+= 1
+        navRouteRequestID &+= 1
+        activeDestinationPOI = poi
+        isPlanningNavRoute = false
+        isReroutingInFlight = false
+        navErrorMessage = nil
+
+        navEngine.startRoute(route, at: ProcessInfo.processInfo.systemUptime, isReroute: false)
+        recordRecentDestination(poi)
+        clearNavigationCandidates()
+
+        if autoSwitchTheme {
+            if !selectedTheme.capabilities.supportsNavigation {
+                selectedTheme = .navHud
+            }
+            if isDemoMode {
+                isDemoMode = false
+            }
+        }
+
+        if route.usedLongDistanceFallback {
+            navInfoMessage = "路线已就绪：\(poi.name)（超出\(route.travelMode.shortLabel)单次距离上限，已自动切换不走高速远距离路线，请注意限行标志）"
+        } else {
+            navInfoMessage = "路线已就绪：\(poi.name)"
+        }
+        voiceNav.beginSession(
+            destination: poi.name,
+            totalMeters: route.totalDistanceMeters,
+            isReroute: false
+        )
+        appendLog(
+            String(
+                format: "已确认高德%@方案 %d：%@%@ | 总距=%.0fm | 耗时=%.0fs | 分段=%d",
+                route.travelMode.displayName,
+                idx + 1,
+                poi.name,
+                route.usedLongDistanceFallback ? "(远距离不走高速回退)" : "",
+                route.totalDistanceMeters,
+                route.totalDurationSeconds,
+                route.steps.count
+            ),
+            category: "NAV"
+        )
+        return true
+    }
+
     func startNavigation(to poi: NavigationPOI, autoSwitchTheme: Bool) {
         let key = storedAmapKey
         guard !key.isEmpty else {
@@ -3849,6 +4089,7 @@ final class DashboardController: ObservableObject {
         let sessionID = navSessionID
         let reqID = navRouteRequestID
         let mode = navTravelMode
+        let avoidHighway = navMotorcycleAvoidHighway
 
         activeDestinationPOI = poi
         navErrorMessage = nil
@@ -3876,7 +4117,8 @@ final class DashboardController: ObservableObject {
                     originGcj02: originGcj,
                     destinationGcj02: poi.coordinate,
                     destinationName: poi.name,
-                    mode: mode
+                    mode: mode,
+                    avoidHighwayForMotorcycle: avoidHighway
                 )
                 guard !Task.isCancelled,
                       self.navSessionID == sessionID,
@@ -3887,7 +4129,11 @@ final class DashboardController: ObservableObject {
                 recordRecentDestination(poi)
                 isPlanningNavRoute = false
                 navSearchResults = []
-                navInfoMessage = "路线已就绪：\(poi.name)"
+                if route.usedLongDistanceFallback {
+                    navInfoMessage = "路线已就绪：\(poi.name)（超出\(mode.shortLabel)单次距离上限，已自动切换不走高速远距离路线，请注意限行标志）"
+                } else {
+                    navInfoMessage = "路线已就绪：\(poi.name)"
+                }
                 voiceNav.beginSession(
                     destination: poi.name,
                     totalMeters: route.totalDistanceMeters,
@@ -3895,8 +4141,13 @@ final class DashboardController: ObservableObject {
                 )
                 appendLog(
                     String(
-                        format: "高德%@规划成功：%@ | 总距=%.0fm | 耗时=%.0fs | 分段=%d",
-                        mode.displayName, poi.name, route.totalDistanceMeters, route.totalDurationSeconds, route.steps.count
+                        format: "高德%@规划成功%@：%@ | 总距=%.0fm | 耗时=%.0fs | 分段=%d",
+                        mode.displayName,
+                        route.usedLongDistanceFallback ? "(远距离不走高速回退)" : "",
+                        poi.name,
+                        route.totalDistanceMeters,
+                        route.totalDurationSeconds,
+                        route.steps.count
                     ),
                     category: "NAV"
                 )
@@ -3913,8 +4164,8 @@ final class DashboardController: ObservableObject {
                 isPlanningNavRoute = false
                 voiceNav.announce(VoiceAnnouncementPlanner.planningFailed())
                 voiceNav.endSession()
-                navErrorMessage = uiMessageForNavError(error, fallback: "骑行路线规划失败，请稍后重试")
-                appendLog("高德骑行算路失败（code=\(diagnosticCategoryForNavError(error))）", category: "NAV")
+                navErrorMessage = uiMessageForNavError(error, fallback: "路线规划失败，请稍后重试")
+                appendLog("高德\(mode.displayName)算路失败（code=\(diagnosticCategoryForNavError(error))）", category: "NAV")
             }
         }
     }
@@ -3958,6 +4209,7 @@ final class DashboardController: ObservableObject {
         isPlanningNavRoute = false
         isReroutingInFlight = false
         syncBackgroundLocationDemand()
+        // `keepSpeaking` lets the just-started "已到达目的地" line finish instead of being cut off.
         voiceNav.endSession(keepSpeaking: true)
         navInfoMessage = "已到达\(label)，导航已自动结束"
     }
@@ -3981,6 +4233,7 @@ final class DashboardController: ObservableObject {
         isReroutingInFlight = true
         appendLog("检测到偏航，自动重新规划至「\(current.destinationName)」", category: "NAV")
 
+        let avoidHighway = navMotorcycleAvoidHighway
         activeRouteTask?.cancel()
         activeRouteTask = Task { [weak self] in
             guard let self else { return }
@@ -3990,7 +4243,8 @@ final class DashboardController: ObservableObject {
                     originGcj02: originGcj,
                     destinationGcj02: current.destination,
                     destinationName: current.destinationName,
-                    mode: current.travelMode
+                    mode: current.travelMode,
+                    avoidHighwayForMotorcycle: avoidHighway
                 )
                 guard !Task.isCancelled,
                       self.navSessionID == sessionID,
@@ -4001,7 +4255,7 @@ final class DashboardController: ObservableObject {
                 navEngine.startRoute(route, at: ProcessInfo.processInfo.systemUptime, isReroute: true)
                 isReroutingInFlight = false
                 // New route generation: the planner advances its epoch, so bands restart from the
-                // rider's current distance instead of replaying the fresh route's 1 km cue.
+                // rider's current distance instead of replaying the fresh route's 500 m cue.
                 voiceNav.beginSession(
                     destination: current.destinationName,
                     totalMeters: route.totalDistanceMeters,

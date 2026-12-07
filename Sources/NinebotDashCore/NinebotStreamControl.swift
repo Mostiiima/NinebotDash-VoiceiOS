@@ -230,6 +230,7 @@ public final class DashboardFrameGate {
         var weatherKey: String
         var nitroActive: Bool
         var nitroBucket: Int
+        var gearKey: String
     }
 
     private var lastSentState: VisualState?
@@ -238,6 +239,8 @@ public final class DashboardFrameGate {
     private var lastNitroActiveUptime: Double = -.infinity
     private var lastNavSessionActive: Bool? = nil
     private var lastNavTransitionUptime: Double = -.infinity
+    private var lastGearKey: String? = nil
+    private var lastGearTransitionUptime: Double = -.infinity
 
     public init(idleKeepaliveInterval: Double = 0.5) {
         self.idleKeepaliveInterval = max(0.2, idleKeepaliveInterval)
@@ -250,6 +253,8 @@ public final class DashboardFrameGate {
         lastNitroActiveUptime = -.infinity
         lastNavSessionActive = nil
         lastNavTransitionUptime = -.infinity
+        lastGearKey = nil
+        lastGearTransitionUptime = -.infinity
     }
 
     /// Returns true if this frame should be encoded and sent to the Ninebot dashboard.
@@ -294,6 +299,14 @@ public final class DashboardFrameGate {
         lastNavSessionActive = navSessionActive
         let navTransitionActive = (now - lastNavTransitionUptime) < 0.65
 
+        let currentGearKey = "\(s.vehicleGear.source.rawValue)|\(s.vehicleGear.rawValue ?? -99)|\(s.vehicleGear.label)"
+        if let prevGear = lastGearKey, prevGear != currentGearKey {
+            lastGearTransitionUptime = now
+        }
+        lastGearKey = currentGearKey
+        let gearHoldWindow = theme.capabilities.requiresNinebotBLE ? 1.25 : 0.90
+        let gearTransitionActive = (now - lastGearTransitionUptime) < gearHoldWindow
+
         let current = VisualState(
             theme: theme,
             isSimulated: s.isSimulated,
@@ -324,7 +337,8 @@ public final class DashboardFrameGate {
             navSimpleMode: navSessionActive ? (s.navigation?.simpleMode ?? false) : false,
             weatherKey: "\(s.weather.rainAlert)|\(s.weather.alertText)",
             nitroActive: nitroActiveNow,
-            nitroBucket: s.nitro.isEnabled ? Int(s.nitro.levelPercent.rounded()) : -1
+            nitroBucket: s.nitro.isEnabled ? Int(s.nitro.levelPercent.rounded()) : -1,
+            gearKey: currentGearKey
         )
         // Rain banner fade-in / hold / fade-out must not be throttled to 2 FPS at a standstill.
         let weatherBannerActive = s.weather.bannerActive(clockSec: s.timestamp.timeIntervalSinceReferenceDate)
@@ -335,6 +349,7 @@ public final class DashboardFrameGate {
             || powerDecayActive
             || nitroFXActive
             || navTransitionActive
+            || gearTransitionActive
             || redlineActive
             || maxPowerStrobe
             || significantG

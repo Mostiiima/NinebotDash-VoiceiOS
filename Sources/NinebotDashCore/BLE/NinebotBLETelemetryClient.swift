@@ -4,6 +4,17 @@
 
 import Foundation
 
+/// Demand-driven read-only polling policy for Ninebot factory gear (`DIS 0x01:0x09`).
+/// Defaults to `.off` so non-gear themes spend zero BLE airtime and trigger zero timeouts on older models.
+public enum NinebotGearPollingMode: String, Equatable, Sendable {
+    /// Theme does not read gear (or an external controller already supplies live gear) -> 0 BLE reads.
+    case off
+    /// Standard responsive polling (~0.42s + 3.0s post-shift burst 0.15s/0.20s) for general gear themes & BLE diagnostics.
+    case standard
+    /// Dedicated gear-FX dynamic themes (e.g. `gearshift`): ~0.20s riding / ~0.15s stationary while keeping speed priority intact.
+    case fast
+}
+
 public enum NinebotBLEConnectionState: Equatable, Sendable {
     case disconnected
     case connecting
@@ -215,6 +226,53 @@ public final class NinebotBLETelemetryClient {
     private var lastNosPollUptime: TimeInterval = 0
     private var consecutiveZeroNosReads: Int = 0
     private var loggedFactoryNosDetected = false
+    private var lastGearPollUptime: TimeInterval = 0
+    private var lastGearChangeUptime: TimeInterval = 0
+    private var lastKnownSpeedKmh: Double = 0
+    private var gearPollingMode: NinebotGearPollingMode = .off
+    private var lastLoggedGearRaw: Int?
+
+    /// Pure cross-platform policy resolving the required Ninebot `DIS 0x01:0x09` polling mode from
+    /// active theme capabilities, BLE advanced diagnostic visibility, and external-controller gear ownership.
+    public static func resolveGearPollingMode(
+        themeCapabilities: ThemeCapabilities,
+        diagnosticProbeActive: Bool,
+        externalControllerSuppliesGear: Bool
+    ) -> NinebotGearPollingMode {
+        if diagnosticProbeActive {
+            return (themeCapabilities.usesGear && themeCapabilities.requiresNinebotBLE && !externalControllerSuppliesGear)
+                ? .fast
+                : .standard
+        }
+        guard themeCapabilities.usesGear, !externalControllerSuppliesGear else {
+            return .off
+        }
+        return themeCapabilities.requiresNinebotBLE ? .fast : .standard
+    }
+
+    /// Configures demand-driven read-only polling of factory gear (`DIS 0x01:0x09`).
+    /// When `.off` (default), `.gear` consumes zero BLE airtime and clears cached gear telemetry
+    /// while preserving unsupported-scooter cooldowns across theme switches.
+    public func setGearPollingMode(_ mode: NinebotGearPollingMode) {
+        queue.async { [weak self] in
+            guard let self, self.gearPollingMode != mode else { return }
+            let previousMode = self.gearPollingMode
+            self.gearPollingMode = mode
+            if mode == .off {
+                self.lastGearPollUptime = 0
+                self.lastGearChangeUptime = 0
+                self.lastLoggedGearRaw = nil
+                let updated = self.stateLock.withLock { () -> VehicleBLETelemetry in
+                    self._telemetry.clearField(.gear)
+                    return self._telemetry
+                }
+                self.onTelemetryUpdated?(updated)
+            } else if previousMode == .off {
+                self.lastGearPollUptime = 0
+                self.lastGearChangeUptime = 0
+            }
+        }
+    }
 
     /// Enables or disables read-only polling of factory NOS (`DIS 0x01:0x5E`).
     /// When disabled, `.nos` consumes zero BLE radio airtime.
@@ -400,6 +458,10 @@ public final class NinebotBLETelemetryClient {
             self.everSucceededFields.removeAll()
             self.voltageProbeIndex = 0
             self.lockedVoltageCandidateIndex = nil
+            self.lastGearPollUptime = 0
+            self.lastGearChangeUptime = 0
+            self.lastKnownSpeedKmh = 0
+            self.lastLoggedGearRaw = nil
             if powerModeChanged {
                 let updated = self.stateLock.withLock { () -> VehicleBLETelemetry in
                     self._telemetry.clearPowerReadings()
@@ -497,6 +559,10 @@ public final class NinebotBLETelemetryClient {
             self.lastNosPollUptime = 0
             self.consecutiveZeroNosReads = 0
             self.loggedFactoryNosDetected = false
+            self.lastGearPollUptime = 0
+            self.lastGearChangeUptime = 0
+            self.lastKnownSpeedKmh = 0
+            self.lastLoggedGearRaw = nil
             let cleared = self.stateLock.withLock { () -> VehicleBLETelemetry in
                 self._telemetry.clearLiveReadings()
                 self._measuredSpeedHz = 0
@@ -589,6 +655,10 @@ public final class NinebotBLETelemetryClient {
             self.lastNosPollUptime = 0
             self.consecutiveZeroNosReads = 0
             self.loggedFactoryNosDetected = false
+            self.lastGearPollUptime = 0
+            self.lastGearChangeUptime = 0
+            self.lastKnownSpeedKmh = 0
+            self.lastLoggedGearRaw = nil
             let cleared = self.stateLock.withLock { () -> VehicleBLETelemetry in
                 self._telemetry.clearLiveReadings()
                 self._measuredSpeedHz = 0
@@ -823,6 +893,10 @@ public final class NinebotBLETelemetryClient {
         lastSpeedSuccessUptime = 0
         speedWindowStart = 0
         speedWindowCount = 0
+        lastGearPollUptime = 0
+        lastGearChangeUptime = 0
+        lastKnownSpeedKmh = 0
+        lastLoggedGearRaw = nil
 
         do {
             if session.kind == .shortFrameAuth {
@@ -869,6 +943,10 @@ public final class NinebotBLETelemetryClient {
         lastSpeedSuccessUptime = 0
         speedWindowStart = 0
         speedWindowCount = 0
+        lastGearPollUptime = 0
+        lastGearChangeUptime = 0
+        lastKnownSpeedKmh = 0
+        lastLoggedGearRaw = nil
         let cleared = stateLock.withLock { () -> VehicleBLETelemetry in
             _telemetry.clearLiveReadings()
             _measuredSpeedHz = 0
@@ -1188,6 +1266,12 @@ public final class NinebotBLETelemetryClient {
             inFlight = nil
             consecutiveTimeouts = 0
 
+            // Discard late in-flight gear replies if demand-driven gear polling was turned `.off` mid-request.
+            if current.field == .gear && gearPollingMode == .off {
+                scheduleNextPollOnQueue()
+                return
+            }
+
             let nowUptime = ProcessInfo.processInfo.systemUptime
             let hadPriorTireSamples = stateLock.withLock { _telemetry.tirePressure.hasSamples }
             var updatedTelemetry: VehicleBLETelemetry?
@@ -1233,6 +1317,7 @@ public final class NinebotBLETelemetryClient {
                     }
                 } else if current.field == .speed {
                     lastSpeedSuccessUptime = nowUptime
+                    lastKnownSpeedKmh = updatedTelemetry?.speedKmh ?? 0
                     if speedWindowStart == 0 {
                         speedWindowStart = nowUptime
                         speedWindowCount = 0
@@ -1259,6 +1344,26 @@ public final class NinebotBLETelemetryClient {
                         }
                     } else {
                         consecutiveZeroNosReads = min(consecutiveZeroNosReads + 1, 100)
+                    }
+                } else if current.field == .gear {
+                    if let raw = stateLock.withLock({ _telemetry.gearRaw }) {
+                        let label = VehicleGearReading.ninebotLabel(forRaw: raw) ?? "G\(raw)"
+                        if let prev = lastLoggedGearRaw {
+                            if prev != raw {
+                                lastGearChangeUptime = nowUptime
+                                let prevLabel = VehicleGearReading.ninebotLabel(forRaw: prev) ?? "G\(prev)"
+                                emitLog(String(
+                                    format: "原厂档位切换 (0x%02X:0x%02X)：raw=%d(%@) -> raw=%d(%@)",
+                                    current.spec.board, current.spec.register, prev, prevLabel, raw, label
+                                ))
+                            }
+                        } else {
+                            emitLog(String(
+                                format: "原厂档位 (0x%02X:0x%02X) 已识别：raw=%d -> %@",
+                                current.spec.board, current.spec.register, raw, label
+                            ))
+                        }
+                        lastLoggedGearRaw = raw
                     }
                 }
             } else if current.field == .voltage {
@@ -1818,10 +1923,14 @@ public final class NinebotBLETelemetryClient {
         if externalControllerYieldMode {
             // Yield BLE radio airtime to the external motor controller: skip high-frequency
             // speed/power reads and only cycle low-frequency vehicle metadata (battery, voltage,
-            // range, DIS lock/power state, main power, and optional factory NOS).
+            // range, DIS lock/power state, main power, gear, and optional factory NOS).
             if nitroPollingEnabled && isReady(.nos) && (lastNosPollUptime == 0 || now - lastNosPollUptime >= 1.2) {
                 lastNosPollUptime = now
                 return .nos
+            }
+            if gearPollingMode != .off && isReady(.gear) && (lastGearPollUptime == 0 || now - lastGearPollUptime >= 2.4) {
+                lastGearPollUptime = now
+                return .gear
             }
             for offset in 0..<lowFreqOrder.count {
                 let idx = (lowFreqIndex + offset) % lowFreqOrder.count
@@ -1853,6 +1962,28 @@ public final class NinebotBLETelemetryClient {
                 lastNosPollUptime = now
                 pollsSinceLastLowFreq += 1
                 return .nos
+            }
+        }
+
+        // Demand-driven adaptive gear polling (`DIS 0x01:0x09`):
+        // - `.off` (default for non-gear themes or when external controller supplies live gear): 0 BLE reads!
+        // - `.standard`: ~0.42s (~2.3 Hz) + 3.0s post-shift burst (0.15s stationary / 0.20s riding);
+        // - `.fast` (gear-FX themes like `gearshift`): 0.15s stationary / 0.20s riding (~3.5–5.5 Hz).
+        // Speed anti-stall priority (>= 0.30s) always runs ahead of `.gear`; unsupported scooters enter exponential cooldown (15s..300s).
+        if gearPollingMode != .off,
+           isReady(.gear),
+           (everSucceededFields.contains(.gear) || everSucceededFields.contains(.speed) || pollsSinceLastLowFreq >= 3) {
+            let inShiftBurst = lastGearChangeUptime > 0 && (now - lastGearChangeUptime) < 3.0
+            let gearInterval: TimeInterval
+            if everSucceededFields.contains(.gear) && (gearPollingMode == .fast || inShiftBurst) {
+                gearInterval = lastKnownSpeedKmh < 0.5 ? 0.15 : 0.20
+            } else {
+                gearInterval = 0.42
+            }
+            if lastGearPollUptime == 0 || (now - lastGearPollUptime) >= gearInterval {
+                lastGearPollUptime = now
+                pollsSinceLastLowFreq += 1
+                return .gear
             }
         }
 
@@ -2091,6 +2222,10 @@ public final class NinebotBLETelemetryClient {
         lastSpeedSuccessUptime = 0
         speedWindowStart = 0
         speedWindowCount = 0
+        lastGearPollUptime = 0
+        lastGearChangeUptime = 0
+        lastKnownSpeedKmh = 0
+        lastLoggedGearRaw = nil
         let cleared = stateLock.withLock { () -> VehicleBLETelemetry in
             _telemetry.clearLiveReadings()
             _measuredSpeedHz = 0

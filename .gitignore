@@ -6,7 +6,6 @@ build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
-*.xcworkspace/xcuserdata/
 *.ipa
 *.dSYM.zip
 *.dSYM
@@ -16,7 +15,7 @@ xcuserdata/
 .swiftpm/
 Package.resolved
 
-# CI logs
+# CI logs / outputs
 xcodebuild.log
 swift-test.log
 self-test.log

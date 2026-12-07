@@ -4,12 +4,11 @@
 """iOS-only preflight for the NinebotDash voice-guidance build tree.
 
 This tree intentionally omits AndroidApp/, so the repository-wide sync_themes.py /
-sync_whats_new.py checks (which compare Swift sources against generated Kotlin) cannot pass
-here. This script verifies only what an iOS build actually depends on:
+sync_whats_new.py checks cannot pass here. This verifies what an iOS build depends on:
 
   1. Package.swift declares targets whose source directories exist;
   2. every Swift file under Sources/ and iOSApp/ is referenced by the Xcode project;
-  3. the voice-guidance invariants hold (single AVAudioSession owner, no removed tiers);
+  3. voice-guidance invariants hold (single AVAudioSession owner, v1.2 band set);
   4. required build inputs (Info.plist, assets, generated catalogues) are present.
 
 Usage: python3 Tools/ios_preflight.py
@@ -61,8 +60,7 @@ if not PBXPROJ.is_file():
     fail("NinebotDash.xcodeproj/project.pbxproj is missing; run Tools/generate_xcodeproj.py")
 else:
     pbx = PBXPROJ.read_text(encoding="utf-8")
-    # NinebotDashPreview is a SwiftPM-only CLI (swift run … --self-test); the app target
-    # compiles NinebotDashCore + iOSApp, so it is legitimately absent from the project file.
+    # NinebotDashPreview is a SwiftPM-only CLI; the app target compiles NinebotDashCore + iOSApp.
     app_sources = [p for p in swift_files("Sources") if "NinebotDashPreview" not in p.as_posix()]
     for path in app_sources + swift_files("iOSApp"):
         rel = path.relative_to(ROOT).as_posix()
