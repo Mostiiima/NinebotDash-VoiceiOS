@@ -1754,6 +1754,71 @@ private struct SettingsSheet: View {
     @State private var navigationPath: [Subpage] = []
     @State private var copiedURLHint = false
 
+    /// Voice tuning rows are split out of `body`: inlining them pushes the enclosing expression
+    /// past Swift's type-checking budget ("unable to type-check this expression in reasonable time").
+    @ViewBuilder
+    private var voiceTuningControls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            voiceLabeledSlider(
+                title: "音量",
+                value: $controller.voiceVolume,
+                range: 0.3...1.0,
+                valueText: String(format: "%.0f%%", controller.voiceVolume * 100)
+            )
+            voiceLabeledSlider(
+                title: "语速",
+                value: $controller.voiceSpeechRate,
+                range: 0.42...0.60,
+                valueText: String(format: "%.2f", controller.voiceSpeechRate)
+            )
+            VStack(alignment: .leading, spacing: 4) {
+                Text("播报频次")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Picker("播报频次", selection: $controller.voiceDensity) {
+                    ForEach(VoiceAnnounceDensity.allCases, id: \.self) { density in
+                        Text(density.displayName).tag(density)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                Text(controller.voiceDensity.summary)
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text("音量相对系统媒体音量生效；导航期间会启用后台定位，锁屏也能继续播报。")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                controller.voiceNav.playSample()
+            } label: {
+                Label("试听语音", systemImage: "play.circle")
+                    .font(.footnote)
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func voiceLabeledSlider(
+        title: String,
+        value: Binding<Double>,
+        range: ClosedRange<Double>,
+        valueText: String
+    ) -> some View {
+        HStack {
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Slider(value: value, in: range)
+            Text(valueText)
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+    }
+
     var body: some View {
         NavigationStack(path: $navigationPath) {
             Form {
@@ -1902,54 +1967,7 @@ private struct SettingsSheet: View {
                         )
                     }
                     if controller.voiceNavEnabled {
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Text("音量")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                Slider(value: $controller.voiceVolume, in: 0.3...1.0)
-                                Text(String(format: "%.0f%%", controller.voiceVolume * 100))
-                                    .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                            }
-                            HStack {
-                                Text("语速")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                Slider(value: $controller.voiceSpeechRate, in: 0.42...0.60)
-                                Text(String(format: "%.2f", controller.voiceSpeechRate))
-                                    .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                            }
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("播报频次")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                Picker("播报频次", selection: $controller.voiceDensity) {
-                                    ForEach(VoiceAnnounceDensity.allCases, id: \.self) { density in
-                                        Text(density.displayName).tag(density)
-                                    }
-                                }
-                                .pickerStyle(.segmented)
-                                .labelsHidden()
-                                Text(controller.voiceDensity.summary)
-                                    .font(.caption2)
-                                    .foregroundStyle(.tertiary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            Text("音量相对系统媒体音量生效；导航期间会启用后台定位，锁屏也能继续播报。")
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Button {
-                                controller.voiceNav.playSample()
-                            } label: {
-                                Label("试听语音", systemImage: "play.circle")
-                                    .font(.footnote)
-                            }
-                            .buttonStyle(.bordered)
-                        }
-                        .padding(.vertical, 2)
+                        voiceTuningControls
                     }
                     Toggle(isOn: $controller.powerSavingEnabled) {
                         SettingsLabel(
