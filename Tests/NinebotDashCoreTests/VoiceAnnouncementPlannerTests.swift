@@ -135,7 +135,7 @@ final class VoiceAnnouncementPlannerTests: XCTestCase {
             XCTAssertNil(planner.plan(hud: hud(distance: 200, status: status), now: self.advanceClock(30)), "\(status) must be silent")
         }
         XCTAssertNotNil(planner.plan(hud: hud(distance: 200, status: .navigating), now: self.advanceClock(30)))
-        XCTAssertNotNil(planner.plan(hud: hud(distance: 200, status: .rerouting, step: 1), now: self.advanceClock(30)))
+        XCTAssertNotNil(planner.plan(hud: hud(distance: 200, step: 1, status: .rerouting), now: self.advanceClock(30)))
     }
 
     // MARK: - U9
