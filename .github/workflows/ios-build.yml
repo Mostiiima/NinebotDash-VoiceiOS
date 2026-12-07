@@ -1,0 +1,89 @@
+name: iOS Voice Guidance · Build & Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: iOS build + unit tests
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # This tree intentionally omits AndroidApp/, so the repository-wide
+      # sync_themes.py / sync_whats_new.py --check steps (which compare Swift sources against
+      # generated Kotlin) cannot pass here. ios_preflight.py validates what an iOS build
+      # actually needs instead: project coverage, voice-guidance invariants, required inputs.
+      - name: iOS preflight (project coverage + voice invariants)
+        run: python3 Tools/ios_preflight.py
+
+      - name: Swift unit tests
+        run: |
+          set -o pipefail
+          swift run NinebotDashPreview --self-test 2>&1 | tee self-test.log
+          swift test 2>&1 | tee swift-test.log
+
+      - name: Build unsigned iOS app (Release / arm64)
+        run: |
+          set -o pipefail
+          if ! xcodebuild \
+            -project NinebotDash.xcodeproj \
+            -scheme NinebotDash \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee xcodebuild.log; then
+            grep -E "error:|BUILD FAILED" xcodebuild.log | head -n 40 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-logs
+          path: |
+            xcodebuild.log
+            swift-test.log
+            self-test.log
+          if-no-files-found: ignore
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" iOSApp/Info.plist)
+          BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" iOSApp/Info.plist)
+          IPA_NAME="NinebotDash-${VERSION}-build${BUILD}-unsigned.ipa"
+          mkdir -p Payload dist
+          cp -R build/Build/Products/Release-iphoneos/NinebotDash.app Payload/
+          for legal in LICENSE NOTICE; do
+            if [[ ! -s "Payload/NinebotDash.app/${legal}" ]]; then
+              echo "::error::Missing bundled ${legal} inside NinebotDash.app"
+              exit 1
+            fi
+          done
+          zip -qry "dist/${IPA_NAME}" Payload
+          shasum -a 256 "dist/${IPA_NAME}" > "dist/${IPA_NAME}.sha256"
+          ls -lh dist/
+          cat "dist/${IPA_NAME}.sha256"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NinebotDash-unsigned-ipa
+          path: dist/*
+          retention-days: 30

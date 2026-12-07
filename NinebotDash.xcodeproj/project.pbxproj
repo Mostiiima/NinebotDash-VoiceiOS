@@ -1,0 +1,717 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2CA16B31FED43AAEFC452DCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 992E5E25203626C8BFB9D8E9 /* Assets.xcassets */; };
+		971FB0E70BBDC99E4F43F2D8 /* AppUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */; };
+		D42CFA9169109E416D8DEA72 /* NinebotBLEAdvertisement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */; };
+		D491B5A354B0D38692C832D6 /* NinebotBLEConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */; };
+		B651571F659C627B881837D8 /* NinebotBLEPairingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0BC49A0133D0353A85E2F0 /* NinebotBLEPairingClient.swift */; };
+		BB26FE7F1D2B539E7091DA3E /* NinebotBLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354C1C55DB34E18A35DE03AB /* NinebotBLEProfile.swift */; };
+		945B35FE913B18270EF79360 /* NinebotBLEProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6447AAD33169B892313BB7 /* NinebotBLEProtocol.swift */; };
+		A03616183ED450C5275FE592 /* NinebotBLETelemetryClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3523434D90945DCE39E8550D /* NinebotBLETelemetryClient.swift */; };
+		55AB40EA8A7DAF8C109FE0AE /* NinebotBLETransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759F350A5C3C880C4531B5D /* NinebotBLETransport.swift */; };
+		BC1ED69EF17649948F6463D4 /* NinebotV2Crypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A195F0362062550257D995 /* NinebotV2Crypto.swift */; };
+		9288C58AD13091711981CBAE /* ANTBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B8D1476B67D62ACE3F6039 /* ANTBMSDriver.swift */; };
+		D74E8E6774320490B74E6DC5 /* BMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077232EA5C71032580D89F5C /* BMSDriver.swift */; };
+		0083DCDF57AF5BD8848F57CC /* BMSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53627DB8B0C06156837E1EED /* BMSModels.swift */; };
+		24059C13880983858E4C1119 /* DalyBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C697171F28DED3C5003C4207 /* DalyBMSDriver.swift */; };
+		3876DDF3ACEF883B4D11C907 /* JBDBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C0778CBD6145838E97C8D4 /* JBDBMSDriver.swift */; };
+		80F4E4D56E65CAAB8CB15CD9 /* JikongBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06CB0DA1CB9E5C0B8B65C78F /* JikongBMSDriver.swift */; };
+		2574136D20DF45B0361961FA /* LanbaoBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7869AC547318A4C835D54DF /* LanbaoBMSDriver.swift */; };
+		672EDA571FF58C05C49CBB10 /* LuxingBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847FED024F99B86E2ACD2CD8 /* LuxingBMSDriver.swift */; };
+		28D7ABCD061E6833518C9E38 /* SmartBMSBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D064CCF2B94598B083905B00 /* SmartBMSBLEClient.swift */; };
+		51FBD450A18E2A4E7C0341A5 /* TianPowerBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9913EBD28AA0F258E12032B /* TianPowerBMSDriver.swift */; };
+		5AECD715A3473AB5B58453DD /* YanyangBMSDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98605A165626B3F586C6259D /* YanyangBMSDriver.swift */; };
+		6AD93D76D54801FFD5DA7450 /* BatteryTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FC72C39AC767AFA2B7E599 /* BatteryTelemetry.swift */; };
+		BE900CE260020DD81EF7666E /* BatteryTelemetryResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530FC2F6895BAF5F25DFFBCF /* BatteryTelemetryResolver.swift */; };
+		7437F874406E5483DBDAEF3F /* VoltageBatteryEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7581E07DFA20E790554E6F3D /* VoltageBatteryEstimator.swift */; };
+		64E607220B0F5EF8767A91EE /* XiaohaAdvertisementParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7615D170DE5158FF1A7BC442 /* XiaohaAdvertisementParser.swift */; };
+		4CCCB7F93EA73916ED0D7A10 /* APTControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1199CCD72B73E2317961F549 /* APTControllerDriver.swift */; };
+		FCE9E47A6E562167BE49A461 /* AUSIControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6345521F3E21B3D6B67F02FC /* AUSIControllerDriver.swift */; };
+		8FCC4FF7AC824B78AC2EBDEE /* ExternalControllerBLEClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE451A54AEFE32D960E24EE1 /* ExternalControllerBLEClient.swift */; };
+		76EAC5BC12E87BC1BB884991 /* ExternalControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3640C2FA48103C766AA2C9 /* ExternalControllerDriver.swift */; };
+		462BF4144F254DD0918428F9 /* ExternalControllerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E948653502D525DCB2237 /* ExternalControllerModels.swift */; };
+		93F065A9840029A85F331CEA /* FarDriverControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444B266DADC31ED118805974 /* FarDriverControllerDriver.swift */; };
+		9EF9D21099FF400B3A6685D0 /* LingBoControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A377790E4FBBF909C4474A34 /* LingBoControllerDriver.swift */; };
+		9CC6EB6089B4B0197C2A49F8 /* SPDControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C707327BA8021B88FBB6904 /* SPDControllerDriver.swift */; };
+		97F0B1EE03DD238F839913A1 /* SuniuControllerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74CCACED93BDBEB3655EC068 /* SuniuControllerDriver.swift */; };
+		8B64A3552D30743976FF91B1 /* TelemetrySourceArbiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49064F65B427A619D6E6D180 /* TelemetrySourceArbiter.swift */; };
+		1B0C7B69C9ECCD9186B5AA4D /* DashboardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */; };
+		B90EC9CAAE45372E4207E8F7 /* DiagnosticLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */; };
+		DA9A480E777C8710FBD9684E /* DisplayTelemetryAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */; };
+		E5C51264910B204A1608F857 /* GeneratedThemeRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */; };
+		DF5ED133A0509A6BC54DD46E /* GeneratedWhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */; };
+		5ECE4376EEF13A8025EEA451 /* HTTPPreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D96F07E19354B21637482D /* HTTPPreviewServer.swift */; };
+		EA332B524C143416669C4E17 /* AmapWebServiceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */; };
+		915F8FDAC9C17979F0BD28DE /* CyclingNavigationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */; };
+		1B1890B6A78A425A8C0DD160 /* DarkMapTileProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */; };
+		720B6F7B2DE1919F32FEA5A6 /* GeoCoordMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FD327EF66E516A13C07B9 /* GeoCoordMath.swift */; };
+		4586C7055E21F5CBE4AD3B6D /* NavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA9C766F739D7C7345D2B70 /* NavigationModels.swift */; };
+		FB17592AF452D99426DDD6EE /* NinebotDashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADB4750098D906005C06D04 /* NinebotDashboardModel.swift */; };
+		B2BB2F7D16AFB7A66D95B355 /* NinebotFrameScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB4860DBE1FCFE2E57EDF4B9 /* NinebotFrameScaler.swift */; };
+		789AFB0A2313636E5374ED84 /* NinebotH264Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6270BEF5CAB9975DD6C17B4 /* NinebotH264Encoder.swift */; };
+		BEED8CB46AEDCAE78C2E0CA7 /* NinebotKCP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369FA22BD7E259496EA8C6AC /* NinebotKCP.swift */; };
+		A94C85C32CF335C26F4480B3 /* NinebotProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321F227867B5E00CA484FE8 /* NinebotProtocol.swift */; };
+		AF09C5841CB926B12AE66B70 /* NinebotStreamControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95F27E450D2D46843C4F2D8 /* NinebotStreamControl.swift */; };
+		6284F035FFB8FF84D9F2E5E1 /* NinebotStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9158F04C87C274CAD52B3D /* NinebotStreamer.swift */; };
+		5FE25849B6707D243A36FE18 /* NinebotUDPSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05E402B802977A9AFCA249D /* NinebotUDPSocket.swift */; };
+		B78E5F1EE8906541E38D6B5F /* NitroBoostEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6227E4CE1F04C9F0FE387E65 /* NitroBoostEngine.swift */; };
+		EEE680BF57C54A2E8E07026A /* SpeedFusionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5B0C4AD25488F5A07D0E9E /* SpeedFusionEngine.swift */; };
+		477E074DB7D91D352708F6D3 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B9C9286C26D77A4F8DEB2E /* TelemetryModels.swift */; };
+		0A481D9C861301537427683F /* ThemeFavorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A1867D1569CDE0B3D61704 /* ThemeFavorites.swift */; };
+		6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */; };
+		443B05DDA110D31961EA96BB /* AuroraChordTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */; };
+		BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C339F7941C5E76C073A50597 /* BladeSportTheme.swift */; };
+		FFDE89BFD58A7139BDF19282 /* CoinOpTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0067B613E2032D2132179291 /* CoinOpTheme.swift */; };
+		ADC18E46F5C5DB65080DA0DB /* LightDotsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */; };
+		4C967E2152963F2C83EC95F3 /* MoonTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9D7FE5E17342A9472F439C /* MoonTheme.swift */; };
+		CB4BB2B41C2AEFCDC32CEB02 /* OrbitalPostTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */; };
+		DBDCA40D730120552D776D27 /* PocketArcadeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093FFAE6C9D8504D018ACE42 /* PocketArcadeTheme.swift */; };
+		F47E5AE6C3032CF79F1EEA9B /* WindlineTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 227A2D88DC28845EB68B6FA6 /* WindlineTheme.swift */; };
+		1A8FE7D0C8517FB8C1D0C544 /* CyberSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */; };
+		C92F29BB7BC8A711019FA878 /* DashCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */; };
+		4BAC09980D0C5A14191C613E /* DaylightCleanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */; };
+		1832DF7FACB78E2F3833190A /* FireflyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED6BA125A40C340F33C3A73 /* FireflyTheme.swift */; };
+		0D44286C3F7DB4EB2405273D /* HyperdriveTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */; };
+		56B1DC229428A9766A996C69 /* KinetikRaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */; };
+		93F7A4F04FC684DF7BAE8A2D /* MotoSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */; };
+		2EEB974D3A0A86370506B0F1 /* NavHudTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9B2C55D5C478374F4FAC68 /* NavHudTheme.swift */; };
+		6464F76D48FA55BC30F2CC85 /* NavViewportWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5589D438A9FA799EBBA5F0A6 /* NavViewportWidget.swift */; };
+		37942B38428EAB21DE91B0FC /* NitroWarpOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFC6236BEF7F8904C7D8FC4 /* NitroWarpOverlay.swift */; };
+		0ED04A02FF65854213D05D7C /* PowerFXTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2206549FED07D1628B56307 /* PowerFXTheme.swift */; };
+		5D8D45E013F973DAEE2D0E22 /* PureMapTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCA47174FCF0A7910F10C40 /* PureMapTheme.swift */; };
+		1FA45B3537697E169E4C7B70 /* ReactiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A45AE8D2A777B96256E6AC /* ReactiveLayout.swift */; };
+		2F3D0FE0BAA6D0765083F140 /* ReactiveThemeCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00C69735A77DDB33A0566A3 /* ReactiveThemeCore.swift */; };
+		18ECB64347DC299689FD5247 /* ReactiveWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83C9B7B6F870A847F8C2CE2D /* ReactiveWidgets.swift */; };
+		DC74378D1108E42EFB304B2F /* SharedThemeComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E55DD980C207C432086278 /* SharedThemeComponents.swift */; };
+		FDF8A9C6E6B1FC880D3A3D00 /* TrackProTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BF2D943C7CD07461ACD662 /* TrackProTheme.swift */; };
+		8B9D06BBA369DF883EFDBB99 /* VirtualCockpitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A5592F553A0C3D420FA073 /* VirtualCockpitTheme.swift */; };
+		91104F8BE7446188D4B199F3 /* WarpTunnelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01718AF3E068ECF740D781EC /* WarpTunnelTheme.swift */; };
+		8DB278F1E423F5492FDB63D4 /* WeatherAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD649CC81D6E1D7F9D949C1A /* WeatherAlertBanner.swift */; };
+		93914B9EB3753F01E4DB120E /* VoiceAnnouncementPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFADCA083939C7104B663590 /* VoiceAnnouncementPlanner.swift */; };
+		861567238D5E8A7C99D95EE7 /* AmapWeather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF656F78E7A08F99277EC43 /* AmapWeather.swift */; };
+		3E49850B6500434F763D73B4 /* WhatsNewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */; };
+		355B43DCF1D18E7CBE16EEE1 /* ZeehoPXCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */; };
+		5D6C4F698780C1AA8548D5E3 /* ZeehoPXCStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */; };
+		134270D61F73D55892F3F69B /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */; };
+		AB983DA949AEFDB71E10EDA4 /* BLESettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767E2B707D2AAEE97C8C2E53 /* BLESettingsView.swift */; };
+		121BB59A3B8FE0E87202D3FD /* BackgroundKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D25D7CC78D03919015C035 /* BackgroundKeepAlive.swift */; };
+		F7512BCCE0158778A0EDB5BF /* BatterySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8D4A1C4E4E31D97DE5B197 /* BatterySettingsView.swift */; };
+		107902592732E1CC5DC04AA4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB583DC71C744CFF1BCDD0C /* ContentView.swift */; };
+		7700BF7AD9821E2EF80CBBAB /* CoreBluetoothTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */; };
+		35F21487CD084E7E751A2D65 /* DashboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */; };
+		0A435A5CDCEEE12BCDF67B79 /* ExternalControllerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */; };
+		6BD883AB92227B6AB7EFD70E /* KeychainCredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5868001BE61ED271BD4BBFA0 /* KeychainCredentialStore.swift */; };
+		9A88D73233F8CA4D5AA34C10 /* LocationMotionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC389918DA4F52DD0869990A /* LocationMotionProvider.swift */; };
+		E68A773862B90917018B6ABA /* NavigationSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB440BA74E3CE915057FDAF /* NavigationSheetView.swift */; };
+		F4BDB59789D3DA5B7A466B45 /* NinebotDashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD89DE691C5DD75B8127912 /* NinebotDashApp.swift */; };
+		AB6211C718258E2F342F823C /* ThemeGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D026DF07C95BC7B94A104028 /* ThemeGalleryView.swift */; };
+		C7441443747F15F1DDA48A5D /* UpdateNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */; };
+		7E950DFF70A6D80951DBB96D /* VoiceNavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */; };
+		93DA970B8EDD453989F028BA /* WhatsNewOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */; };
+		3031ADB979A93902E1316527 /* firefly_body.png in Resources */ = {isa = PBXBuildFile; fileRef = B0E678EC464672DCB07721E5 /* firefly_body.png */; };
+		9336168CAACA0C9FFF0F4693 /* firefly_hair_back.png in Resources */ = {isa = PBXBuildFile; fileRef = C281762A6137B5D4A7394D80 /* firefly_hair_back.png */; };
+		50323F5F05C035838E9E5B9D /* firefly_head_closed.png in Resources */ = {isa = PBXBuildFile; fileRef = 1345EFBBE3AE25EDF0BE31A7 /* firefly_head_closed.png */; };
+		A271231883B917D5A2DBC462 /* firefly_head_half.png in Resources */ = {isa = PBXBuildFile; fileRef = D20F211F303DE3F608D82147 /* firefly_head_half.png */; };
+		FCEACC31F1A307DE6FA43E5D /* firefly_head_open.png in Resources */ = {isa = PBXBuildFile; fileRef = FD6B227D79A7629E88141570 /* firefly_head_open.png */; };
+		048124515BE18F35C7F01015 /* firefly_hsr_logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 0F3F23F15F1219BF3D435F24 /* firefly_hsr_logo.png */; };
+		FC95567A8E3DF6211DC907CD /* firefly_sam_core.png in Resources */ = {isa = PBXBuildFile; fileRef = 4929D098C1381BDA5131CB17 /* firefly_sam_core.png */; };
+		A12C7545A32D5C35FC48E8C7 /* firefly_sam_wing_l.png in Resources */ = {isa = PBXBuildFile; fileRef = D681BE8B1AB835A4196F67FA /* firefly_sam_wing_l.png */; };
+		CBCFAF8221B1533C5FE33F79 /* firefly_sam_wing_r.png in Resources */ = {isa = PBXBuildFile; fileRef = 808B3AA10B37E96E199955D1 /* firefly_sam_wing_r.png */; };
+		77AC19BA822A36558E872458 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 8DF494B08EFE863EF94FD574 /* LICENSE */; };
+		88DEF819B7A3305D6049D524 /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = E99C112CD7462D14E2AA6772 /* NOTICE */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5CFA092228951739AEBA7652 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "iOSApp/Info.plist"; sourceTree = "<group>"; };
+		992E5E25203626C8BFB9D8E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "iOSApp/Assets.xcassets"; sourceTree = "<group>"; };
+		F062CD4F08FC9E92F14C4268 /* NinebotDash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NinebotDash.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUpdateChecker.swift"; path = "Sources/NinebotDashCore/AppUpdateChecker.swift"; sourceTree = "<group>"; };
+		87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEAdvertisement.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEAdvertisement.swift"; sourceTree = "<group>"; };
+		6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEConfig.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEConfig.swift"; sourceTree = "<group>"; };
+		2B0BC49A0133D0353A85E2F0 /* NinebotBLEPairingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEPairingClient.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEPairingClient.swift"; sourceTree = "<group>"; };
+		354C1C55DB34E18A35DE03AB /* NinebotBLEProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEProfile.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEProfile.swift"; sourceTree = "<group>"; };
+		CA6447AAD33169B892313BB7 /* NinebotBLEProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLEProtocol.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLEProtocol.swift"; sourceTree = "<group>"; };
+		3523434D90945DCE39E8550D /* NinebotBLETelemetryClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLETelemetryClient.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLETelemetryClient.swift"; sourceTree = "<group>"; };
+		0759F350A5C3C880C4531B5D /* NinebotBLETransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotBLETransport.swift"; path = "Sources/NinebotDashCore/BLE/NinebotBLETransport.swift"; sourceTree = "<group>"; };
+		74A195F0362062550257D995 /* NinebotV2Crypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotV2Crypto.swift"; path = "Sources/NinebotDashCore/BLE/NinebotV2Crypto.swift"; sourceTree = "<group>"; };
+		A2B8D1476B67D62ACE3F6039 /* ANTBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ANTBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/ANTBMSDriver.swift"; sourceTree = "<group>"; };
+		077232EA5C71032580D89F5C /* BMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/BMSDriver.swift"; sourceTree = "<group>"; };
+		53627DB8B0C06156837E1EED /* BMSModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BMSModels.swift"; path = "Sources/NinebotDashCore/Battery/BMS/BMSModels.swift"; sourceTree = "<group>"; };
+		C697171F28DED3C5003C4207 /* DalyBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DalyBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/DalyBMSDriver.swift"; sourceTree = "<group>"; };
+		72C0778CBD6145838E97C8D4 /* JBDBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JBDBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/JBDBMSDriver.swift"; sourceTree = "<group>"; };
+		06CB0DA1CB9E5C0B8B65C78F /* JikongBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JikongBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/JikongBMSDriver.swift"; sourceTree = "<group>"; };
+		D7869AC547318A4C835D54DF /* LanbaoBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LanbaoBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/LanbaoBMSDriver.swift"; sourceTree = "<group>"; };
+		847FED024F99B86E2ACD2CD8 /* LuxingBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LuxingBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/LuxingBMSDriver.swift"; sourceTree = "<group>"; };
+		D064CCF2B94598B083905B00 /* SmartBMSBLEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SmartBMSBLEClient.swift"; path = "Sources/NinebotDashCore/Battery/BMS/SmartBMSBLEClient.swift"; sourceTree = "<group>"; };
+		A9913EBD28AA0F258E12032B /* TianPowerBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TianPowerBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/TianPowerBMSDriver.swift"; sourceTree = "<group>"; };
+		98605A165626B3F586C6259D /* YanyangBMSDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "YanyangBMSDriver.swift"; path = "Sources/NinebotDashCore/Battery/BMS/YanyangBMSDriver.swift"; sourceTree = "<group>"; };
+		28FC72C39AC767AFA2B7E599 /* BatteryTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BatteryTelemetry.swift"; path = "Sources/NinebotDashCore/Battery/BatteryTelemetry.swift"; sourceTree = "<group>"; };
+		530FC2F6895BAF5F25DFFBCF /* BatteryTelemetryResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BatteryTelemetryResolver.swift"; path = "Sources/NinebotDashCore/Battery/BatteryTelemetryResolver.swift"; sourceTree = "<group>"; };
+		7581E07DFA20E790554E6F3D /* VoltageBatteryEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoltageBatteryEstimator.swift"; path = "Sources/NinebotDashCore/Battery/VoltageBatteryEstimator.swift"; sourceTree = "<group>"; };
+		7615D170DE5158FF1A7BC442 /* XiaohaAdvertisementParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "XiaohaAdvertisementParser.swift"; path = "Sources/NinebotDashCore/Battery/XiaohaAdvertisementParser.swift"; sourceTree = "<group>"; };
+		1199CCD72B73E2317961F549 /* APTControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "APTControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/APTControllerDriver.swift"; sourceTree = "<group>"; };
+		6345521F3E21B3D6B67F02FC /* AUSIControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AUSIControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/AUSIControllerDriver.swift"; sourceTree = "<group>"; };
+		DE451A54AEFE32D960E24EE1 /* ExternalControllerBLEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExternalControllerBLEClient.swift"; path = "Sources/NinebotDashCore/Controllers/ExternalControllerBLEClient.swift"; sourceTree = "<group>"; };
+		0C3640C2FA48103C766AA2C9 /* ExternalControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExternalControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/ExternalControllerDriver.swift"; sourceTree = "<group>"; };
+		278E948653502D525DCB2237 /* ExternalControllerModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExternalControllerModels.swift"; path = "Sources/NinebotDashCore/Controllers/ExternalControllerModels.swift"; sourceTree = "<group>"; };
+		444B266DADC31ED118805974 /* FarDriverControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FarDriverControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/FarDriverControllerDriver.swift"; sourceTree = "<group>"; };
+		A377790E4FBBF909C4474A34 /* LingBoControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LingBoControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/LingBoControllerDriver.swift"; sourceTree = "<group>"; };
+		7C707327BA8021B88FBB6904 /* SPDControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SPDControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/SPDControllerDriver.swift"; sourceTree = "<group>"; };
+		74CCACED93BDBEB3655EC068 /* SuniuControllerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SuniuControllerDriver.swift"; path = "Sources/NinebotDashCore/Controllers/SuniuControllerDriver.swift"; sourceTree = "<group>"; };
+		49064F65B427A619D6E6D180 /* TelemetrySourceArbiter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TelemetrySourceArbiter.swift"; path = "Sources/NinebotDashCore/Controllers/TelemetrySourceArbiter.swift"; sourceTree = "<group>"; };
+		CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardRenderer.swift"; path = "Sources/NinebotDashCore/DashboardRenderer.swift"; sourceTree = "<group>"; };
+		1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiagnosticLogStore.swift"; path = "Sources/NinebotDashCore/DiagnosticLogStore.swift"; sourceTree = "<group>"; };
+		B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DisplayTelemetryAnimator.swift"; path = "Sources/NinebotDashCore/DisplayTelemetryAnimator.swift"; sourceTree = "<group>"; };
+		1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GeneratedThemeRegistry.swift"; path = "Sources/NinebotDashCore/GeneratedThemeRegistry.swift"; sourceTree = "<group>"; };
+		8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GeneratedWhatsNew.swift"; path = "Sources/NinebotDashCore/GeneratedWhatsNew.swift"; sourceTree = "<group>"; };
+		25D96F07E19354B21637482D /* HTTPPreviewServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HTTPPreviewServer.swift"; path = "Sources/NinebotDashCore/HTTPPreviewServer.swift"; sourceTree = "<group>"; };
+		A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AmapWebServiceClient.swift"; path = "Sources/NinebotDashCore/Navigation/AmapWebServiceClient.swift"; sourceTree = "<group>"; };
+		7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CyclingNavigationEngine.swift"; path = "Sources/NinebotDashCore/Navigation/CyclingNavigationEngine.swift"; sourceTree = "<group>"; };
+		72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DarkMapTileProcessor.swift"; path = "Sources/NinebotDashCore/Navigation/DarkMapTileProcessor.swift"; sourceTree = "<group>"; };
+		2A0FD327EF66E516A13C07B9 /* GeoCoordMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GeoCoordMath.swift"; path = "Sources/NinebotDashCore/Navigation/GeoCoordMath.swift"; sourceTree = "<group>"; };
+		4FA9C766F739D7C7345D2B70 /* NavigationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationModels.swift"; path = "Sources/NinebotDashCore/Navigation/NavigationModels.swift"; sourceTree = "<group>"; };
+		BADB4750098D906005C06D04 /* NinebotDashboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotDashboardModel.swift"; path = "Sources/NinebotDashCore/NinebotDashboardModel.swift"; sourceTree = "<group>"; };
+		CB4860DBE1FCFE2E57EDF4B9 /* NinebotFrameScaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotFrameScaler.swift"; path = "Sources/NinebotDashCore/NinebotFrameScaler.swift"; sourceTree = "<group>"; };
+		E6270BEF5CAB9975DD6C17B4 /* NinebotH264Encoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotH264Encoder.swift"; path = "Sources/NinebotDashCore/NinebotH264Encoder.swift"; sourceTree = "<group>"; };
+		369FA22BD7E259496EA8C6AC /* NinebotKCP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotKCP.swift"; path = "Sources/NinebotDashCore/NinebotKCP.swift"; sourceTree = "<group>"; };
+		D321F227867B5E00CA484FE8 /* NinebotProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotProtocol.swift"; path = "Sources/NinebotDashCore/NinebotProtocol.swift"; sourceTree = "<group>"; };
+		E95F27E450D2D46843C4F2D8 /* NinebotStreamControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotStreamControl.swift"; path = "Sources/NinebotDashCore/NinebotStreamControl.swift"; sourceTree = "<group>"; };
+		CD9158F04C87C274CAD52B3D /* NinebotStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotStreamer.swift"; path = "Sources/NinebotDashCore/NinebotStreamer.swift"; sourceTree = "<group>"; };
+		F05E402B802977A9AFCA249D /* NinebotUDPSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotUDPSocket.swift"; path = "Sources/NinebotDashCore/NinebotUDPSocket.swift"; sourceTree = "<group>"; };
+		6227E4CE1F04C9F0FE387E65 /* NitroBoostEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NitroBoostEngine.swift"; path = "Sources/NinebotDashCore/NitroBoostEngine.swift"; sourceTree = "<group>"; };
+		ED5B0C4AD25488F5A07D0E9E /* SpeedFusionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpeedFusionEngine.swift"; path = "Sources/NinebotDashCore/SpeedFusionEngine.swift"; sourceTree = "<group>"; };
+		36B9C9286C26D77A4F8DEB2E /* TelemetryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TelemetryModels.swift"; path = "Sources/NinebotDashCore/TelemetryModels.swift"; sourceTree = "<group>"; };
+		A0A1867D1569CDE0B3D61704 /* ThemeFavorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeFavorites.swift"; path = "Sources/NinebotDashCore/ThemeFavorites.swift"; sourceTree = "<group>"; };
+		8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ApexDialTheme.swift"; path = "Sources/NinebotDashCore/Themes/ApexDialTheme.swift"; sourceTree = "<group>"; };
+		C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuroraChordTheme.swift"; path = "Sources/NinebotDashCore/Themes/AuroraChordTheme.swift"; sourceTree = "<group>"; };
+		C339F7941C5E76C073A50597 /* BladeSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BladeSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/BladeSportTheme.swift"; sourceTree = "<group>"; };
+		0067B613E2032D2132179291 /* CoinOpTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CoinOpTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/CoinOpTheme.swift"; sourceTree = "<group>"; };
+		CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LightDotsTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/LightDotsTheme.swift"; sourceTree = "<group>"; };
+		4D9D7FE5E17342A9472F439C /* MoonTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoonTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/MoonTheme.swift"; sourceTree = "<group>"; };
+		ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OrbitalPostTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/OrbitalPostTheme.swift"; sourceTree = "<group>"; };
+		093FFAE6C9D8504D018ACE42 /* PocketArcadeTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PocketArcadeTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/PocketArcadeTheme.swift"; sourceTree = "<group>"; };
+		227A2D88DC28845EB68B6FA6 /* WindlineTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WindlineTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/WindlineTheme.swift"; sourceTree = "<group>"; };
+		4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CyberSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/CyberSportTheme.swift"; sourceTree = "<group>"; };
+		2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashCanvas.swift"; path = "Sources/NinebotDashCore/Themes/DashCanvas.swift"; sourceTree = "<group>"; };
+		0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DaylightCleanTheme.swift"; path = "Sources/NinebotDashCore/Themes/DaylightCleanTheme.swift"; sourceTree = "<group>"; };
+		EED6BA125A40C340F33C3A73 /* FireflyTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FireflyTheme.swift"; path = "Sources/NinebotDashCore/Themes/FireflyTheme.swift"; sourceTree = "<group>"; };
+		52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HyperdriveTheme.swift"; path = "Sources/NinebotDashCore/Themes/HyperdriveTheme.swift"; sourceTree = "<group>"; };
+		CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KinetikRaceTheme.swift"; path = "Sources/NinebotDashCore/Themes/KinetikRaceTheme.swift"; sourceTree = "<group>"; };
+		6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MotoSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/MotoSportTheme.swift"; sourceTree = "<group>"; };
+		2D9B2C55D5C478374F4FAC68 /* NavHudTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavHudTheme.swift"; path = "Sources/NinebotDashCore/Themes/NavHudTheme.swift"; sourceTree = "<group>"; };
+		5589D438A9FA799EBBA5F0A6 /* NavViewportWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavViewportWidget.swift"; path = "Sources/NinebotDashCore/Themes/NavViewportWidget.swift"; sourceTree = "<group>"; };
+		0BFC6236BEF7F8904C7D8FC4 /* NitroWarpOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NitroWarpOverlay.swift"; path = "Sources/NinebotDashCore/Themes/NitroWarpOverlay.swift"; sourceTree = "<group>"; };
+		A2206549FED07D1628B56307 /* PowerFXTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PowerFXTheme.swift"; path = "Sources/NinebotDashCore/Themes/PowerFXTheme.swift"; sourceTree = "<group>"; };
+		6CCA47174FCF0A7910F10C40 /* PureMapTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PureMapTheme.swift"; path = "Sources/NinebotDashCore/Themes/PureMapTheme.swift"; sourceTree = "<group>"; };
+		C0A45AE8D2A777B96256E6AC /* ReactiveLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReactiveLayout.swift"; path = "Sources/NinebotDashCore/Themes/ReactiveLayout.swift"; sourceTree = "<group>"; };
+		C00C69735A77DDB33A0566A3 /* ReactiveThemeCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReactiveThemeCore.swift"; path = "Sources/NinebotDashCore/Themes/ReactiveThemeCore.swift"; sourceTree = "<group>"; };
+		83C9B7B6F870A847F8C2CE2D /* ReactiveWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReactiveWidgets.swift"; path = "Sources/NinebotDashCore/Themes/ReactiveWidgets.swift"; sourceTree = "<group>"; };
+		77E55DD980C207C432086278 /* SharedThemeComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SharedThemeComponents.swift"; path = "Sources/NinebotDashCore/Themes/SharedThemeComponents.swift"; sourceTree = "<group>"; };
+		48BF2D943C7CD07461ACD662 /* TrackProTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TrackProTheme.swift"; path = "Sources/NinebotDashCore/Themes/TrackProTheme.swift"; sourceTree = "<group>"; };
+		F2A5592F553A0C3D420FA073 /* VirtualCockpitTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VirtualCockpitTheme.swift"; path = "Sources/NinebotDashCore/Themes/VirtualCockpitTheme.swift"; sourceTree = "<group>"; };
+		01718AF3E068ECF740D781EC /* WarpTunnelTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WarpTunnelTheme.swift"; path = "Sources/NinebotDashCore/Themes/WarpTunnelTheme.swift"; sourceTree = "<group>"; };
+		BD649CC81D6E1D7F9D949C1A /* WeatherAlertBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WeatherAlertBanner.swift"; path = "Sources/NinebotDashCore/Themes/WeatherAlertBanner.swift"; sourceTree = "<group>"; };
+		FFADCA083939C7104B663590 /* VoiceAnnouncementPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceAnnouncementPlanner.swift"; path = "Sources/NinebotDashCore/Voice/VoiceAnnouncementPlanner.swift"; sourceTree = "<group>"; };
+		7EF656F78E7A08F99277EC43 /* AmapWeather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AmapWeather.swift"; path = "Sources/NinebotDashCore/Weather/AmapWeather.swift"; sourceTree = "<group>"; };
+		20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WhatsNewModels.swift"; path = "Sources/NinebotDashCore/WhatsNewModels.swift"; sourceTree = "<group>"; };
+		E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ZeehoPXCProtocol.swift"; path = "Sources/NinebotDashCore/ZeehoPXCProtocol.swift"; sourceTree = "<group>"; };
+		DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ZeehoPXCStreamer.swift"; path = "Sources/NinebotDashCore/ZeehoPXCStreamer.swift"; sourceTree = "<group>"; };
+		A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioSessionCoordinator.swift"; path = "iOSApp/AudioSessionCoordinator.swift"; sourceTree = "<group>"; };
+		767E2B707D2AAEE97C8C2E53 /* BLESettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BLESettingsView.swift"; path = "iOSApp/BLESettingsView.swift"; sourceTree = "<group>"; };
+		D5D25D7CC78D03919015C035 /* BackgroundKeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackgroundKeepAlive.swift"; path = "iOSApp/BackgroundKeepAlive.swift"; sourceTree = "<group>"; };
+		CC8D4A1C4E4E31D97DE5B197 /* BatterySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BatterySettingsView.swift"; path = "iOSApp/BatterySettingsView.swift"; sourceTree = "<group>"; };
+		4CB583DC71C744CFF1BCDD0C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentView.swift"; path = "iOSApp/ContentView.swift"; sourceTree = "<group>"; };
+		6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CoreBluetoothTransport.swift"; path = "iOSApp/CoreBluetoothTransport.swift"; sourceTree = "<group>"; };
+		5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardController.swift"; path = "iOSApp/DashboardController.swift"; sourceTree = "<group>"; };
+		33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExternalControllerSettingsView.swift"; path = "iOSApp/ExternalControllerSettingsView.swift"; sourceTree = "<group>"; };
+		5868001BE61ED271BD4BBFA0 /* KeychainCredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainCredentialStore.swift"; path = "iOSApp/KeychainCredentialStore.swift"; sourceTree = "<group>"; };
+		EC389918DA4F52DD0869990A /* LocationMotionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocationMotionProvider.swift"; path = "iOSApp/LocationMotionProvider.swift"; sourceTree = "<group>"; };
+		3AB440BA74E3CE915057FDAF /* NavigationSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationSheetView.swift"; path = "iOSApp/NavigationSheetView.swift"; sourceTree = "<group>"; };
+		5FD89DE691C5DD75B8127912 /* NinebotDashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NinebotDashApp.swift"; path = "iOSApp/NinebotDashApp.swift"; sourceTree = "<group>"; };
+		D026DF07C95BC7B94A104028 /* ThemeGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeGalleryView.swift"; path = "iOSApp/ThemeGalleryView.swift"; sourceTree = "<group>"; };
+		905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UpdateNotificationManager.swift"; path = "iOSApp/UpdateNotificationManager.swift"; sourceTree = "<group>"; };
+		5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceNavigationManager.swift"; path = "iOSApp/VoiceNavigationManager.swift"; sourceTree = "<group>"; };
+		A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WhatsNewOverlayView.swift"; path = "iOSApp/WhatsNewOverlayView.swift"; sourceTree = "<group>"; };
+		B0E678EC464672DCB07721E5 /* firefly_body.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_body.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_body.png"; sourceTree = "<group>"; };
+		C281762A6137B5D4A7394D80 /* firefly_hair_back.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_hair_back.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_hair_back.png"; sourceTree = "<group>"; };
+		1345EFBBE3AE25EDF0BE31A7 /* firefly_head_closed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_head_closed.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_head_closed.png"; sourceTree = "<group>"; };
+		D20F211F303DE3F608D82147 /* firefly_head_half.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_head_half.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_head_half.png"; sourceTree = "<group>"; };
+		FD6B227D79A7629E88141570 /* firefly_head_open.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_head_open.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_head_open.png"; sourceTree = "<group>"; };
+		0F3F23F15F1219BF3D435F24 /* firefly_hsr_logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_hsr_logo.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_hsr_logo.png"; sourceTree = "<group>"; };
+		4929D098C1381BDA5131CB17 /* firefly_sam_core.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_sam_core.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_sam_core.png"; sourceTree = "<group>"; };
+		D681BE8B1AB835A4196F67FA /* firefly_sam_wing_l.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_sam_wing_l.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_sam_wing_l.png"; sourceTree = "<group>"; };
+		808B3AA10B37E96E199955D1 /* firefly_sam_wing_r.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "firefly_sam_wing_r.png"; path = "Sources/NinebotDashCore/Resources/Firefly/firefly_sam_wing_r.png"; sourceTree = "<group>"; };
+		8DF494B08EFE863EF94FD574 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = "LICENSE"; path = "LICENSE"; sourceTree = "<group>"; };
+		E99C112CD7462D14E2AA6772 /* NOTICE */ = {isa = PBXFileReference; lastKnownFileType = text; name = "NOTICE"; path = "NOTICE"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C6C6E05EC580587B3EF115BF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2EE89480450C16E593905339 = {
+			isa = PBXGroup;
+			children = (
+				C6A50C907FD70300D71CEB2D /* NinebotDashCore */,
+				BD50F6DBF547973B1CB78BCD /* iOSApp */,
+				8DF494B08EFE863EF94FD574 /* LICENSE */,
+				E99C112CD7462D14E2AA6772 /* NOTICE */,
+				676969F984658A2391468E60 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C6A50C907FD70300D71CEB2D /* NinebotDashCore */ = {
+			isa = PBXGroup;
+			children = (
+				143B67FF123FA0AEEA82E792 /* AppUpdateChecker.swift */,
+				87E9A40B495DD34B0FA6BF10 /* NinebotBLEAdvertisement.swift */,
+				6DF335D3D3B0C8FF774793BF /* NinebotBLEConfig.swift */,
+				2B0BC49A0133D0353A85E2F0 /* NinebotBLEPairingClient.swift */,
+				354C1C55DB34E18A35DE03AB /* NinebotBLEProfile.swift */,
+				CA6447AAD33169B892313BB7 /* NinebotBLEProtocol.swift */,
+				3523434D90945DCE39E8550D /* NinebotBLETelemetryClient.swift */,
+				0759F350A5C3C880C4531B5D /* NinebotBLETransport.swift */,
+				74A195F0362062550257D995 /* NinebotV2Crypto.swift */,
+				A2B8D1476B67D62ACE3F6039 /* ANTBMSDriver.swift */,
+				077232EA5C71032580D89F5C /* BMSDriver.swift */,
+				53627DB8B0C06156837E1EED /* BMSModels.swift */,
+				C697171F28DED3C5003C4207 /* DalyBMSDriver.swift */,
+				72C0778CBD6145838E97C8D4 /* JBDBMSDriver.swift */,
+				06CB0DA1CB9E5C0B8B65C78F /* JikongBMSDriver.swift */,
+				D7869AC547318A4C835D54DF /* LanbaoBMSDriver.swift */,
+				847FED024F99B86E2ACD2CD8 /* LuxingBMSDriver.swift */,
+				D064CCF2B94598B083905B00 /* SmartBMSBLEClient.swift */,
+				A9913EBD28AA0F258E12032B /* TianPowerBMSDriver.swift */,
+				98605A165626B3F586C6259D /* YanyangBMSDriver.swift */,
+				28FC72C39AC767AFA2B7E599 /* BatteryTelemetry.swift */,
+				530FC2F6895BAF5F25DFFBCF /* BatteryTelemetryResolver.swift */,
+				7581E07DFA20E790554E6F3D /* VoltageBatteryEstimator.swift */,
+				7615D170DE5158FF1A7BC442 /* XiaohaAdvertisementParser.swift */,
+				1199CCD72B73E2317961F549 /* APTControllerDriver.swift */,
+				6345521F3E21B3D6B67F02FC /* AUSIControllerDriver.swift */,
+				DE451A54AEFE32D960E24EE1 /* ExternalControllerBLEClient.swift */,
+				0C3640C2FA48103C766AA2C9 /* ExternalControllerDriver.swift */,
+				278E948653502D525DCB2237 /* ExternalControllerModels.swift */,
+				444B266DADC31ED118805974 /* FarDriverControllerDriver.swift */,
+				A377790E4FBBF909C4474A34 /* LingBoControllerDriver.swift */,
+				7C707327BA8021B88FBB6904 /* SPDControllerDriver.swift */,
+				74CCACED93BDBEB3655EC068 /* SuniuControllerDriver.swift */,
+				49064F65B427A619D6E6D180 /* TelemetrySourceArbiter.swift */,
+				CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */,
+				1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */,
+				B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */,
+				1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */,
+				8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */,
+				25D96F07E19354B21637482D /* HTTPPreviewServer.swift */,
+				A4A6D49E54E7D4B57024979D /* AmapWebServiceClient.swift */,
+				7802C139C4EE797694C88331 /* CyclingNavigationEngine.swift */,
+				72061BE4A63D16DACDB2B49A /* DarkMapTileProcessor.swift */,
+				2A0FD327EF66E516A13C07B9 /* GeoCoordMath.swift */,
+				4FA9C766F739D7C7345D2B70 /* NavigationModels.swift */,
+				BADB4750098D906005C06D04 /* NinebotDashboardModel.swift */,
+				CB4860DBE1FCFE2E57EDF4B9 /* NinebotFrameScaler.swift */,
+				E6270BEF5CAB9975DD6C17B4 /* NinebotH264Encoder.swift */,
+				369FA22BD7E259496EA8C6AC /* NinebotKCP.swift */,
+				D321F227867B5E00CA484FE8 /* NinebotProtocol.swift */,
+				E95F27E450D2D46843C4F2D8 /* NinebotStreamControl.swift */,
+				CD9158F04C87C274CAD52B3D /* NinebotStreamer.swift */,
+				F05E402B802977A9AFCA249D /* NinebotUDPSocket.swift */,
+				6227E4CE1F04C9F0FE387E65 /* NitroBoostEngine.swift */,
+				ED5B0C4AD25488F5A07D0E9E /* SpeedFusionEngine.swift */,
+				36B9C9286C26D77A4F8DEB2E /* TelemetryModels.swift */,
+				A0A1867D1569CDE0B3D61704 /* ThemeFavorites.swift */,
+				8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */,
+				C528A72D23F86217ED5ED5FE /* AuroraChordTheme.swift */,
+				C339F7941C5E76C073A50597 /* BladeSportTheme.swift */,
+				0067B613E2032D2132179291 /* CoinOpTheme.swift */,
+				CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */,
+				4D9D7FE5E17342A9472F439C /* MoonTheme.swift */,
+				ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */,
+				093FFAE6C9D8504D018ACE42 /* PocketArcadeTheme.swift */,
+				227A2D88DC28845EB68B6FA6 /* WindlineTheme.swift */,
+				4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */,
+				2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */,
+				0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */,
+				EED6BA125A40C340F33C3A73 /* FireflyTheme.swift */,
+				52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */,
+				CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */,
+				6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */,
+				2D9B2C55D5C478374F4FAC68 /* NavHudTheme.swift */,
+				5589D438A9FA799EBBA5F0A6 /* NavViewportWidget.swift */,
+				0BFC6236BEF7F8904C7D8FC4 /* NitroWarpOverlay.swift */,
+				A2206549FED07D1628B56307 /* PowerFXTheme.swift */,
+				6CCA47174FCF0A7910F10C40 /* PureMapTheme.swift */,
+				C0A45AE8D2A777B96256E6AC /* ReactiveLayout.swift */,
+				C00C69735A77DDB33A0566A3 /* ReactiveThemeCore.swift */,
+				83C9B7B6F870A847F8C2CE2D /* ReactiveWidgets.swift */,
+				77E55DD980C207C432086278 /* SharedThemeComponents.swift */,
+				48BF2D943C7CD07461ACD662 /* TrackProTheme.swift */,
+				F2A5592F553A0C3D420FA073 /* VirtualCockpitTheme.swift */,
+				01718AF3E068ECF740D781EC /* WarpTunnelTheme.swift */,
+				BD649CC81D6E1D7F9D949C1A /* WeatherAlertBanner.swift */,
+				FFADCA083939C7104B663590 /* VoiceAnnouncementPlanner.swift */,
+				7EF656F78E7A08F99277EC43 /* AmapWeather.swift */,
+				20E5D2CC035E574C1F6395BE /* WhatsNewModels.swift */,
+				E19446947D24DD771E25CD56 /* ZeehoPXCProtocol.swift */,
+				DB8E9C5E727A6F9D0700721C /* ZeehoPXCStreamer.swift */,
+				B0E678EC464672DCB07721E5 /* firefly_body.png */,
+				C281762A6137B5D4A7394D80 /* firefly_hair_back.png */,
+				1345EFBBE3AE25EDF0BE31A7 /* firefly_head_closed.png */,
+				D20F211F303DE3F608D82147 /* firefly_head_half.png */,
+				FD6B227D79A7629E88141570 /* firefly_head_open.png */,
+				0F3F23F15F1219BF3D435F24 /* firefly_hsr_logo.png */,
+				4929D098C1381BDA5131CB17 /* firefly_sam_core.png */,
+				D681BE8B1AB835A4196F67FA /* firefly_sam_wing_l.png */,
+				808B3AA10B37E96E199955D1 /* firefly_sam_wing_r.png */,
+			);
+			name = NinebotDashCore;
+			sourceTree = "<group>";
+		};
+		BD50F6DBF547973B1CB78BCD /* iOSApp */ = {
+			isa = PBXGroup;
+			children = (
+				5CFA092228951739AEBA7652 /* Info.plist */,
+				992E5E25203626C8BFB9D8E9 /* Assets.xcassets */,
+				A1E9D0A4C4D9FF5EF812BC12 /* AudioSessionCoordinator.swift */,
+				767E2B707D2AAEE97C8C2E53 /* BLESettingsView.swift */,
+				D5D25D7CC78D03919015C035 /* BackgroundKeepAlive.swift */,
+				CC8D4A1C4E4E31D97DE5B197 /* BatterySettingsView.swift */,
+				4CB583DC71C744CFF1BCDD0C /* ContentView.swift */,
+				6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */,
+				5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */,
+				33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */,
+				5868001BE61ED271BD4BBFA0 /* KeychainCredentialStore.swift */,
+				EC389918DA4F52DD0869990A /* LocationMotionProvider.swift */,
+				3AB440BA74E3CE915057FDAF /* NavigationSheetView.swift */,
+				5FD89DE691C5DD75B8127912 /* NinebotDashApp.swift */,
+				D026DF07C95BC7B94A104028 /* ThemeGalleryView.swift */,
+				905EA5CC6F584A46D8AD7419 /* UpdateNotificationManager.swift */,
+				5CE5E197139406D70E88C226 /* VoiceNavigationManager.swift */,
+				A406D97FDD7ECA83E8210B28 /* WhatsNewOverlayView.swift */,
+			);
+			name = iOSApp;
+			sourceTree = "<group>";
+		};
+		676969F984658A2391468E60 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F062CD4F08FC9E92F14C4268 /* NinebotDash.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		998ACB0E83D80EE4CA3CB6C9 /* NinebotDash */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 53DEB56C4DBF41AD4126D117 /* Build configuration list for PBXNativeTarget "NinebotDash" */;
+			buildPhases = (
+				D0936EA8219F27E83F0F6087 /* Sources */,
+				C6C6E05EC580587B3EF115BF /* Frameworks */,
+				55C32235858D5AD2C2FB8923 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NinebotDash;
+			productName = NinebotDash;
+			productReference = F062CD4F08FC9E92F14C4268 /* NinebotDash.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2AF87C7D9AB57E6551679761 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					998ACB0E83D80EE4CA3CB6C9 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 98D6DCF9CBC30B4C757EC3B2 /* Build configuration list for PBXProject "NinebotDash" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				Base,
+			);
+			mainGroup = 2EE89480450C16E593905339;
+			productRefGroup = 676969F984658A2391468E60 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				998ACB0E83D80EE4CA3CB6C9 /* NinebotDash */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55C32235858D5AD2C2FB8923 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CA16B31FED43AAEFC452DCE /* Assets.xcassets in Resources */,
+				3031ADB979A93902E1316527 /* firefly_body.png in Resources */,
+				9336168CAACA0C9FFF0F4693 /* firefly_hair_back.png in Resources */,
+				50323F5F05C035838E9E5B9D /* firefly_head_closed.png in Resources */,
+				A271231883B917D5A2DBC462 /* firefly_head_half.png in Resources */,
+				FCEACC31F1A307DE6FA43E5D /* firefly_head_open.png in Resources */,
+				048124515BE18F35C7F01015 /* firefly_hsr_logo.png in Resources */,
+				FC95567A8E3DF6211DC907CD /* firefly_sam_core.png in Resources */,
+				A12C7545A32D5C35FC48E8C7 /* firefly_sam_wing_l.png in Resources */,
+				CBCFAF8221B1533C5FE33F79 /* firefly_sam_wing_r.png in Resources */,
+				77AC19BA822A36558E872458 /* LICENSE in Resources */,
+				88DEF819B7A3305D6049D524 /* NOTICE in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D0936EA8219F27E83F0F6087 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				971FB0E70BBDC99E4F43F2D8 /* AppUpdateChecker.swift in Sources */,
+				D42CFA9169109E416D8DEA72 /* NinebotBLEAdvertisement.swift in Sources */,
+				D491B5A354B0D38692C832D6 /* NinebotBLEConfig.swift in Sources */,
+				B651571F659C627B881837D8 /* NinebotBLEPairingClient.swift in Sources */,
+				BB26FE7F1D2B539E7091DA3E /* NinebotBLEProfile.swift in Sources */,
+				945B35FE913B18270EF79360 /* NinebotBLEProtocol.swift in Sources */,
+				A03616183ED450C5275FE592 /* NinebotBLETelemetryClient.swift in Sources */,
+				55AB40EA8A7DAF8C109FE0AE /* NinebotBLETransport.swift in Sources */,
+				BC1ED69EF17649948F6463D4 /* NinebotV2Crypto.swift in Sources */,
+				9288C58AD13091711981CBAE /* ANTBMSDriver.swift in Sources */,
+				D74E8E6774320490B74E6DC5 /* BMSDriver.swift in Sources */,
+				0083DCDF57AF5BD8848F57CC /* BMSModels.swift in Sources */,
+				24059C13880983858E4C1119 /* DalyBMSDriver.swift in Sources */,
+				3876DDF3ACEF883B4D11C907 /* JBDBMSDriver.swift in Sources */,
+				80F4E4D56E65CAAB8CB15CD9 /* JikongBMSDriver.swift in Sources */,
+				2574136D20DF45B0361961FA /* LanbaoBMSDriver.swift in Sources */,
+				672EDA571FF58C05C49CBB10 /* LuxingBMSDriver.swift in Sources */,
+				28D7ABCD061E6833518C9E38 /* SmartBMSBLEClient.swift in Sources */,
+				51FBD450A18E2A4E7C0341A5 /* TianPowerBMSDriver.swift in Sources */,
+				5AECD715A3473AB5B58453DD /* YanyangBMSDriver.swift in Sources */,
+				6AD93D76D54801FFD5DA7450 /* BatteryTelemetry.swift in Sources */,
+				BE900CE260020DD81EF7666E /* BatteryTelemetryResolver.swift in Sources */,
+				7437F874406E5483DBDAEF3F /* VoltageBatteryEstimator.swift in Sources */,
+				64E607220B0F5EF8767A91EE /* XiaohaAdvertisementParser.swift in Sources */,
+				4CCCB7F93EA73916ED0D7A10 /* APTControllerDriver.swift in Sources */,
+				FCE9E47A6E562167BE49A461 /* AUSIControllerDriver.swift in Sources */,
+				8FCC4FF7AC824B78AC2EBDEE /* ExternalControllerBLEClient.swift in Sources */,
+				76EAC5BC12E87BC1BB884991 /* ExternalControllerDriver.swift in Sources */,
+				462BF4144F254DD0918428F9 /* ExternalControllerModels.swift in Sources */,
+				93F065A9840029A85F331CEA /* FarDriverControllerDriver.swift in Sources */,
+				9EF9D21099FF400B3A6685D0 /* LingBoControllerDriver.swift in Sources */,
+				9CC6EB6089B4B0197C2A49F8 /* SPDControllerDriver.swift in Sources */,
+				97F0B1EE03DD238F839913A1 /* SuniuControllerDriver.swift in Sources */,
+				8B64A3552D30743976FF91B1 /* TelemetrySourceArbiter.swift in Sources */,
+				1B0C7B69C9ECCD9186B5AA4D /* DashboardRenderer.swift in Sources */,
+				B90EC9CAAE45372E4207E8F7 /* DiagnosticLogStore.swift in Sources */,
+				DA9A480E777C8710FBD9684E /* DisplayTelemetryAnimator.swift in Sources */,
+				E5C51264910B204A1608F857 /* GeneratedThemeRegistry.swift in Sources */,
+				DF5ED133A0509A6BC54DD46E /* GeneratedWhatsNew.swift in Sources */,
+				5ECE4376EEF13A8025EEA451 /* HTTPPreviewServer.swift in Sources */,
+				EA332B524C143416669C4E17 /* AmapWebServiceClient.swift in Sources */,
+				915F8FDAC9C17979F0BD28DE /* CyclingNavigationEngine.swift in Sources */,
+				1B1890B6A78A425A8C0DD160 /* DarkMapTileProcessor.swift in Sources */,
+				720B6F7B2DE1919F32FEA5A6 /* GeoCoordMath.swift in Sources */,
+				4586C7055E21F5CBE4AD3B6D /* NavigationModels.swift in Sources */,
+				FB17592AF452D99426DDD6EE /* NinebotDashboardModel.swift in Sources */,
+				B2BB2F7D16AFB7A66D95B355 /* NinebotFrameScaler.swift in Sources */,
+				789AFB0A2313636E5374ED84 /* NinebotH264Encoder.swift in Sources */,
+				BEED8CB46AEDCAE78C2E0CA7 /* NinebotKCP.swift in Sources */,
+				A94C85C32CF335C26F4480B3 /* NinebotProtocol.swift in Sources */,
+				AF09C5841CB926B12AE66B70 /* NinebotStreamControl.swift in Sources */,
+				6284F035FFB8FF84D9F2E5E1 /* NinebotStreamer.swift in Sources */,
+				5FE25849B6707D243A36FE18 /* NinebotUDPSocket.swift in Sources */,
+				B78E5F1EE8906541E38D6B5F /* NitroBoostEngine.swift in Sources */,
+				EEE680BF57C54A2E8E07026A /* SpeedFusionEngine.swift in Sources */,
+				477E074DB7D91D352708F6D3 /* TelemetryModels.swift in Sources */,
+				0A481D9C861301537427683F /* ThemeFavorites.swift in Sources */,
+				6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */,
+				443B05DDA110D31961EA96BB /* AuroraChordTheme.swift in Sources */,
+				BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */,
+				FFDE89BFD58A7139BDF19282 /* CoinOpTheme.swift in Sources */,
+				ADC18E46F5C5DB65080DA0DB /* LightDotsTheme.swift in Sources */,
+				4C967E2152963F2C83EC95F3 /* MoonTheme.swift in Sources */,
+				CB4BB2B41C2AEFCDC32CEB02 /* OrbitalPostTheme.swift in Sources */,
+				DBDCA40D730120552D776D27 /* PocketArcadeTheme.swift in Sources */,
+				F47E5AE6C3032CF79F1EEA9B /* WindlineTheme.swift in Sources */,
+				1A8FE7D0C8517FB8C1D0C544 /* CyberSportTheme.swift in Sources */,
+				C92F29BB7BC8A711019FA878 /* DashCanvas.swift in Sources */,
+				4BAC09980D0C5A14191C613E /* DaylightCleanTheme.swift in Sources */,
+				1832DF7FACB78E2F3833190A /* FireflyTheme.swift in Sources */,
+				0D44286C3F7DB4EB2405273D /* HyperdriveTheme.swift in Sources */,
+				56B1DC229428A9766A996C69 /* KinetikRaceTheme.swift in Sources */,
+				93F7A4F04FC684DF7BAE8A2D /* MotoSportTheme.swift in Sources */,
+				2EEB974D3A0A86370506B0F1 /* NavHudTheme.swift in Sources */,
+				6464F76D48FA55BC30F2CC85 /* NavViewportWidget.swift in Sources */,
+				37942B38428EAB21DE91B0FC /* NitroWarpOverlay.swift in Sources */,
+				0ED04A02FF65854213D05D7C /* PowerFXTheme.swift in Sources */,
+				5D8D45E013F973DAEE2D0E22 /* PureMapTheme.swift in Sources */,
+				1FA45B3537697E169E4C7B70 /* ReactiveLayout.swift in Sources */,
+				2F3D0FE0BAA6D0765083F140 /* ReactiveThemeCore.swift in Sources */,
+				18ECB64347DC299689FD5247 /* ReactiveWidgets.swift in Sources */,
+				DC74378D1108E42EFB304B2F /* SharedThemeComponents.swift in Sources */,
+				FDF8A9C6E6B1FC880D3A3D00 /* TrackProTheme.swift in Sources */,
+				8B9D06BBA369DF883EFDBB99 /* VirtualCockpitTheme.swift in Sources */,
+				91104F8BE7446188D4B199F3 /* WarpTunnelTheme.swift in Sources */,
+				8DB278F1E423F5492FDB63D4 /* WeatherAlertBanner.swift in Sources */,
+				93914B9EB3753F01E4DB120E /* VoiceAnnouncementPlanner.swift in Sources */,
+				861567238D5E8A7C99D95EE7 /* AmapWeather.swift in Sources */,
+				3E49850B6500434F763D73B4 /* WhatsNewModels.swift in Sources */,
+				355B43DCF1D18E7CBE16EEE1 /* ZeehoPXCProtocol.swift in Sources */,
+				5D6C4F698780C1AA8548D5E3 /* ZeehoPXCStreamer.swift in Sources */,
+				134270D61F73D55892F3F69B /* AudioSessionCoordinator.swift in Sources */,
+				AB983DA949AEFDB71E10EDA4 /* BLESettingsView.swift in Sources */,
+				121BB59A3B8FE0E87202D3FD /* BackgroundKeepAlive.swift in Sources */,
+				F7512BCCE0158778A0EDB5BF /* BatterySettingsView.swift in Sources */,
+				107902592732E1CC5DC04AA4 /* ContentView.swift in Sources */,
+				7700BF7AD9821E2EF80CBBAB /* CoreBluetoothTransport.swift in Sources */,
+				35F21487CD084E7E751A2D65 /* DashboardController.swift in Sources */,
+				0A435A5CDCEEE12BCDF67B79 /* ExternalControllerSettingsView.swift in Sources */,
+				6BD883AB92227B6AB7EFD70E /* KeychainCredentialStore.swift in Sources */,
+				9A88D73233F8CA4D5AA34C10 /* LocationMotionProvider.swift in Sources */,
+				E68A773862B90917018B6ABA /* NavigationSheetView.swift in Sources */,
+				F4BDB59789D3DA5B7A466B45 /* NinebotDashApp.swift in Sources */,
+				AB6211C718258E2F342F823C /* ThemeGalleryView.swift in Sources */,
+				C7441443747F15F1DDA48A5D /* UpdateNotificationManager.swift in Sources */,
+				7E950DFF70A6D80951DBB96D /* VoiceNavigationManager.swift in Sources */,
+				93DA970B8EDD453989F028BA /* WhatsNewOverlayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E24C563712F997174F10D0DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C450ECBBD9ED93A53369D55A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		199F16B27C8E525786F7F593 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 29;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.6.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotdash;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E05669A7B3325328B52857D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 29;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.6.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotdash;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		98D6DCF9CBC30B4C757EC3B2 /* Build configuration list for PBXProject "NinebotDash" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E24C563712F997174F10D0DB /* Debug */,
+				C450ECBBD9ED93A53369D55A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		53DEB56C4DBF41AD4126D117 /* Build configuration list for PBXNativeTarget "NinebotDash" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				199F16B27C8E525786F7F593 /* Debug */,
+				E05669A7B3325328B52857D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2AF87C7D9AB57E6551679761 /* Project object */;
+}
