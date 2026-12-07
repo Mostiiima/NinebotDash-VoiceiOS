@@ -1792,7 +1792,7 @@ private struct SettingsSheet: View {
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
-                controller.voiceNav.playSample()
+                controller.playVoiceSample()
             } label: {
                 Label("试听语音", systemImage: "play.circle")
                     .font(.footnote)

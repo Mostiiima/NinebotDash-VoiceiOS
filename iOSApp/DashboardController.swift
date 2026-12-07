@@ -1237,6 +1237,11 @@ final class DashboardController: ObservableObject {
         }
     }
 
+    /// 设置页「试听语音」入口。`voiceNav` 本身保持 private，只暴露这一个动作。
+    func playVoiceSample() {
+        voiceNav.playSample()
+    }
+
     /// 播报频次：简洁 / 标准 / 详细。存储值见 `VoiceAnnounceDensity.rawValue`。
     @Published var voiceDensity: VoiceAnnounceDensity = .standard {
         didSet {
