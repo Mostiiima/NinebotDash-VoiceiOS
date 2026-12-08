@@ -2939,7 +2939,10 @@ final class NinebotDashCoreTests: XCTestCase {
             profile: .defaultTwoWheeler
         )
 
-        func waitFor(_ predicate: () -> Bool, timeout: TimeInterval = 2.0) -> Bool {
+        // 2.0s was too tight for slower x86_64 CI runners: the same BLE polling loop finished in
+        // 4.1s on arm64 and exceeded the budget on Intel, failing spuriously. The predicate is
+        // unchanged, so a larger budget only removes timing sensitivity, not coverage.
+        func waitFor(_ predicate: () -> Bool, timeout: TimeInterval = 10.0) -> Bool {
             let deadline = Date().addingTimeInterval(timeout)
             while Date() < deadline {
                 if predicate() { return true }
