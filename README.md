@@ -1,6 +1,6 @@
-# NinebotDash · iOS 语音导航（v1.6.7）
+# NinebotDash · iOS 语音导航（v1.6.7.1）
 
-本仓库是 **NinebotDash v1.6.7（build 30）的 iOS 语音导航构建分支**，用于在 GitHub 上直接编译 iOS App。
+本仓库是 **NinebotDash v1.6.7.1（build 31）的 iOS 语音导航构建分支**，用于在 GitHub 上直接编译 iOS App。
 
 ## 这是什么
 
