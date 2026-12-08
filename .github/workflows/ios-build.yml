@@ -13,7 +13,11 @@ permissions:
 jobs:
   build-ios:
     name: iOS build + unit tests
-    runs-on: macos-15
+    # macOS arm64 (macos-15) hosted runners are frequently capacity-constrained, which starved
+    # earlier runs into cancellation ("The job was not acquired by Runner of type hosted even after
+    # multiple attempts"). The Intel pool (x86_64) is a separate queue and builds the same arm64
+    # iOS target via cross-compilation, so it is used as the fallback.
+    runs-on: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
